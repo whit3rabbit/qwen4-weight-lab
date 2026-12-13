@@ -68,3 +68,23 @@ Four MATH-500 problems (498, 142, 421 and 432) added 7,718 tokens under reversal
 The matched controls and strength sweep are complete. Test direction subsets next. Then compare positive and negative strengths against matched random directions. Choose at most one challenger before opening the reserved questions. See [experiment status](../STATUS.md).
 
 A useful failure criterion is a repeatable increase in caps or accuracy regressions. Retain those rows even if matched-success averages look favorable. A large token count does not by itself identify a reasoning loop.
+
+## Direction sweep
+
+[E09 plans](../evidence/README.md#e09) · [E18 trials](../evidence/README.md#e18) · [E19 grades and paired intervals](../evidence/README.md#e19)
+
+We kept the first min(rank, 2) SVD components of each active matrix. This leaves 35 matrices at rank one and 36 at rank two, or 107 directions in 3.03125 MiB of FP32 factors. The edit removes 12 of adaptive1’s 119 directions. The layer selection stays fixed.
+
+| Discovery subset | Base tokens | Adaptive1 | first_2 | Saved vs base | Saved vs adaptive1 |
+|---|---:|---:|---:|---:|---:|
+| GSM8K (12) | 2,417 | 2,049 | 2,054 | 15.02% | −0.24% |
+| MATH-500 (12) | 10,715 | 9,175 | 7,699 | 28.15% | 16.09% |
+| All (24) | 13,132 | 11,224 | 9,753 | 25.73% | 13.11% |
+
+All three answered 24/24 correctly without caps. Against base, first_2 saved 35.29% of thinking tokens and shortened 18 answers, lengthened four and tied two. Total savings had a stratified bootstrap 95% interval of 11.56% to 36.44%. Dropping any one problem left at least 20.32% savings.
+
+Against adaptive1, first_2 shortened eight answers, lengthened four and tied 12. The direct interval was 2.47% to 21.29%. The entire net advantage came from MATH-500. These intervals describe the sample before adjustment for searching 38 variants.
+
+Keeping up to three directions used 11,558 tokens. Keeping only the directions beyond two used 13,219. These outcomes do not show that later directions are harmful in general. Three new variants capped once each. Including failures, after_3, top_8 and remove_64 used 9.53%, 8.35% and 27.58% more tokens than base respectively. Seven of 912 discovery trials reached the cap.
+
+Recheck the direct comparison with `python tools/verify.py --reference adaptive1`. Keep the Stage 05 build unchanged until testing BF16 rounding and a frozen challenger on unseen questions.

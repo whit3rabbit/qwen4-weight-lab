@@ -1,6 +1,6 @@
 # Evidence index
 
-The first 432 discovery trials remain in E10. E12 adds 96 new trials on those same questions. E15 adds the final 72 strength trials. Combine E10, E12 and E15 once for 600 discovery trials. Each ID names immutable measurements for a specific comparison. Follow the links in the last column to inspect the data. The verifier reads the same files. New runs belong in a new snapshot with new IDs.
+The first 432 discovery trials remain in E10. E12 adds 96 new trials on those same questions. E15 adds the final 72 strength trials. E18 adds 312 direction trials. Combine E10, E12, E15 and E18 once for 912 discovery trials. Each ID names immutable measurements for a specific comparison. Follow the links in the last column to inspect the data. The verifier reads the same files. New runs belong in a new snapshot with new IDs.
 
 | ID | Scope | Files |
 |---|---|---|
@@ -35,7 +35,15 @@ E12 contains only random46, shuffle45, shuffle46 and adaptive1_bf16. All 432 pri
 | <a id="e16"></a>E16 | Extracted numeric fields including the cap at MATH-500 index 142 | [Numeric audit](strength-grades.csv) |
 | <a id="e17"></a>E17 | Addendum file hashes | [SHA-256](SHA256SUMS.strength) |
 
-All 528 earlier rows matched the final 600-row export. No additional independent problems were introduced. Model exports are separate artifacts and do not add evidence of model performance.
+### Direction sweep
+
+| ID | Contents | File |
+|---|---|---|
+| <a id="e18"></a>E18 | 13 variants × 24 discovery questions, three additional caps | [Trials](04-directions-addendum.csv) |
+| <a id="e19"></a>E19 | Numeric grades and first_2 comparisons against base and adaptive1, including notebook bootstrap intervals | [Grades](directions-grades.csv) · [Pairs](direction-pairs.csv) |
+| <a id="e20"></a>E20 | Direction files | [SHA-256](SHA256SUMS.directions) |
+
+The 600 previous rows matched the 912-row export on grades, tokens and plan hashes. No additional independent problems were introduced. Model exports are separate artifacts and do not add evidence of model performance.
 
 ## Keys and definitions
 

@@ -8,6 +8,8 @@ We compared Qwen4-35B-A3B with Swift-Qwen4, extracted weight differences without
 
 ![Strength sweep, total generated tokens across the same 24 questions](docs/strength.svg)
 
+**Latest discovery.** Keeping at most two directions per active matrix (first_2) saved **25.73%** versus base at 24/24. Its advantage over adaptive1 came from MATH-500. This exploratory result awaits confirmation. [Paired results and evidence](docs/04-discovery.md#direction-sweep)
+
 ## Follow the experiment
 
 | Stage | Question | Observation |
@@ -25,7 +27,7 @@ cd qwen4-weight-lab
 python tools/verify.py
 ```
 
-Python 3.10+ is sufficient. The verifier recomputes the allocation, numeric grades and paired comparisons across 900 recorded generations. To run inference, follow the [six Colab notebooks](REPRODUCE.md#rerun-the-models). The shortest path to Stage 4 is 02 → 03a → 04.
+Python 3.10+ is sufficient. The verifier recomputes the allocation, numeric grades and paired comparisons across 1,212 recorded generations. To run inference, follow the [six Colab notebooks](REPRODUCE.md#rerun-the-models). The shortest path to Stage 4 is 02 → 03a → 04.
 
 [Build Adaptive1 in Colab](https://colab.research.google.com/github/whit3rabbit/qwen4-weight-lab/blob/main/notebooks/05_build_adaptive1.ipynb) · [Release instructions](REPRODUCE.md#build-adaptive1). The BF16 checkpoint and optional GGUF and MLX exports await independent evaluation.
 
