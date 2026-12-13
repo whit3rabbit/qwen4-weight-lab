@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 551" role="img">
 <title>Generated tokens by adaptive1 strength on 24 discovery questions</title>
-<rect width="900" height="440" fill="#101d31" rx="16"/>
+<rect width="900" height="551" fill="#101d31" rx="16"/>
 <g font-family="system-ui,sans-serif" fill="#eff5ff">
 <text x="32" y="41" font-size="24" font-weight="bold">How much does the sign of the edit matter?</text>
-<text x="32" y="70" font-size="16" fill="#bdcbe0">Total generated tokens · 24 questions per scale · all answers correct</text>
+<text x="32" y="70" font-size="16" fill="#bdcbe0">Total generated tokens · 24 questions per scale · one cap at 1.75 included</text>
 <text x="144" y="113" font-size="16" text-anchor="end">-1</text>
 <rect x="162" y="96" width="585.60" height="22" rx="3" fill="#fbb579"/>
 <text x="758.60" y="113" font-size="16">20,496</text>
@@ -28,5 +28,14 @@
 <text x="144" y="372" font-size="16" text-anchor="end">1.25</text>
 <rect x="162" y="355" width="308.14" height="22" rx="3" fill="#57dfc6"/>
 <text x="481.14" y="372" font-size="16">10,785</text>
-<path d="M537.20 88v302" stroke="#ffffff" stroke-dasharray="4 4" opacity=".7"/>
-<text x="32" y="419" font-size="15" fill="#bdcbe0">E10 · 12 GSM8K + 12 MATH-500 · dotted line marks the unmodified base</text></g></svg>
+<text x="144" y="409" font-size="16" text-anchor="end">1.5</text>
+<rect x="162" y="392" width="346.40" height="22" rx="3" fill="#57dfc6"/>
+<text x="519.40" y="409" font-size="16">12,124</text>
+<text x="144" y="446" font-size="16" text-anchor="end">1.75</text>
+<rect x="162" y="429" width="395.69" height="22" rx="3" fill="#57dfc6"/>
+<text x="568.69" y="446" font-size="16">13,849</text>
+<text x="144" y="483" font-size="16" text-anchor="end">2</text>
+<rect x="162" y="466" width="328.54" height="22" rx="3" fill="#57dfc6"/>
+<text x="501.54" y="483" font-size="16">11,499</text>
+<path d="M537.20 88v413" stroke="#ffffff" stroke-dasharray="4 4" opacity=".7"/>
+<text x="32" y="530" font-size="15" fill="#bdcbe0">E10 + E15 · 12 GSM8K + 12 MATH-500 · dotted line marks the unmodified base</text></g></svg>

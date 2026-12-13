@@ -1,6 +1,6 @@
 # Research status
 
-December 13, 2026 · 828 total generations. Stage 4 combines [E10](evidence/README.md#e10) and [E12](evidence/README.md#e12) for 528 trials on 24 questions. Subsequent Colab jobs can be ahead of it.
+December 13, 2026 · 900 total generations. Stage 4 combines [E10](evidence/README.md#e10) with [E12](evidence/README.md#e12) and [E15](evidence/README.md#e15) for 600 trials on 24 questions. Subsequent Colab jobs can be ahead of it.
 
 | Stage | Recorded evidence | Status |
 |---|---|---|
@@ -9,14 +9,14 @@ December 13, 2026 · 828 total generations. Stage 4 combines [E10](evidence/READ
 | 03a | Numerical tests | 1,485 alignment pairs and 90 precision rows |
 | 03b | Published Q3 comparison | 40 trials |
 | 03c | Same-backbone comparison | 260 trials |
-| 04 | Core, controls and strengths | 22 of 70 variants, 24 questions each |
+| 04 | Core, controls and strengths | 25 of 70 variants, 24 questions each |
 | Confirmation | Reserved questions | No holdout results in this snapshot |
 
 **Primary candidate:** adaptive1, alpha 1. Keep it fixed. Selected1 and alpha 1.25 are challengers. The five random and five shuffled controls are complete. BF16 rounding is another challenger. None establishes a general mechanism.
 
 ## Queue
 
-1. Check the live output folder for newer results before scheduling work. Run the remaining strengths 1.5, 1.75 and 2 on discovery only (72 additional trials). The public notebook starts its own output directory. On a fresh clone, prior private trial files will not be skipped.
+1. Check the live output folder for newer results before scheduling work. The strength grid is complete. Alpha 1.25 had the lowest total cost on this sample. Alpha 1.75 capped once. Keep the original reference frozen. The public notebook starts its own output directory. On a fresh clone, prior private trial files will not be skipped.
 2. Continue discovery with directions, budgets, families and depth. A plan in [E09](evidence/README.md#e09) is only a specification. Count a variant as finished only with unique records for every requested question.
 3. Freeze one challenger, the decoding budget and the score definition. Run HOLDOUT once. Report raw totals, caps, exact paired counts, uncertainty and all accuracy changes.
 4. Test a separate runtime adapter, then coding and instruction-following benchmarks. No runtime Metal, MLX or GGUF adapter speedup is established by the current offline merges.

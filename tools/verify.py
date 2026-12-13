@@ -103,6 +103,8 @@ def trials(name, count, variants, reference):
     if label == "discovery":
         inputs += rows("04-controls-addendum.csv")
         grades += rows("controls-grades.csv")
+        inputs += rows("04-strength-addendum.csv")
+        grades += rows("strength-grades.csv")
     answers = {(x["name"], x["task"]): x for x in grades if x["experiment"] == label}
     check(len(answers)==count*variants, "answer coverage")
     groups = {}
@@ -145,7 +147,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--reference",default="base",help="Stage 4 comparison variant")
     args = parser.parse_args()
-    for line in ((E/"SHA256SUMS").read_text()+"\n"+(E/"SHA256SUMS.controls").read_text()).splitlines():
+    for line in ((E/"SHA256SUMS").read_text()+"\n"+(E/"SHA256SUMS.controls").read_text()+"\n"+(E/"SHA256SUMS.strength").read_text()).splitlines():
         if not line.strip():
             continue
         digest, name = line.split("  ",1)
@@ -153,7 +155,7 @@ def main():
     spectra(scan())
     pair = trials("03-pair.csv",20,2,"base")
     control = trials("03-controlled.csv",20,13,"base")
-    discovery = trials("04-discovery.csv",24,22,args.reference)
+    discovery = trials("04-discovery.csv",24,25,args.reference)
     check(not (set(pair["base"]) & set(control["base"])), "stage 3 overlap")
     check(not ((set(pair["base"]) | set(control["base"])) & set(discovery["base"])), "stage 4 overlap")
     for p in (ROOT/"notebooks").glob("*.ipynb"):
@@ -177,7 +179,7 @@ def main():
     bf = discovery["adaptive1_bf16"]
     diff = [int(ref[k]["tokens"])-int(bf[k]["tokens"]) for k in ref]
     print(f"E12  BF16 rounding saves {sum(diff)} vs adaptive1, shorter {sum(x>0 for x in diff)}, tied {diff.count(0)}, longer {sum(x<0 for x in diff)}")
-    print("\nVerified 828 measurements. Raw response extraction and live CUDA inference are outside this check.")
+    print("\nVerified 900 measurements. Raw response extraction and live CUDA inference are outside this check.")
 
 
 if __name__=="__main__":

@@ -45,7 +45,7 @@ Against adaptive1 directly, rounding saved 337 tokens overall but shortened only
 
 ![Measured tokens versus intervention strength](strength.svg)
 
-| Scale | Tokens | Total saved | Thinking saved |
+| Scale | Tokens | Total saved, all 24 | Thinking saved, joint |
 |---:|---:|---:|---:|
 | −1 | 20,496 | −56.08% | −76.51% |
 | −0.5 | 13,326 | −1.48% | 5.31% |
@@ -55,11 +55,16 @@ Against adaptive1 directly, rounding saved 337 tokens overall but shortened only
 | 0.75 | 11,086 | 15.58% | 21.85% |
 | 1 | 11,224 | 14.53% | 18.78% |
 | 1.25 | 10,785 | 17.87% | 25.54% |
+| 1.5 | 12,124 | 7.68% | 6.21% |
+| 1.75 | 13,849 | −5.46% | 17.64% (23 pairs) |
+| 2 | 11,499 | 12.44% | 14.07% |
 
-Every listed scale solved all 24 questions. Four MATH-500 problems (498, 142, 421 and 432) added 7,718 tokens under reversal, exceeding the net increase of 7,364. Two problems (142 and 239) account for 873 tokens saved at 1.25 versus 1, exceeding the total 439-token advantage. Against alpha 1, alpha 1.25 was shorter nine times, longer eleven times and tied four times. The direct bootstrap interval spans zero. This supports a follow-up on signed edits. It does not establish a smooth control knob or a best alpha.
+Scale 1.75 solved 23/24 and hit the 4,096-token limit on MATH-500 source 142. Its 15.31% saving on joint successes becomes a 5.46% cost increase when all attempts count. The other scales solved 24/24. On that same problem, scales 1.5 and 2 used 2,644 and 357 tokens respectively. The scale response was not monotonic. [E15 trials](../evidence/README.md#e15) · [E16 audit](../evidence/README.md#e16)
+
+Four MATH-500 problems (498, 142, 421 and 432) added 7,718 tokens under reversal, exceeding the net increase of 7,364. Two problems (142 and 239) account for 873 tokens saved at 1.25 versus 1, exceeding the total 439-token advantage. Against alpha 1, alpha 1.25 was shorter nine times, longer eleven times and tied four times. The direct bootstrap interval spans zero. This supports a follow-up on signed edits. It does not establish a smooth control knob or a best alpha.
 
 ## Next experiment
 
-The matched controls are complete. Run the three larger positive strengths on the same discovery questions. Then compare positive and negative strengths against matched random directions. Choose at most one challenger before opening the reserved questions. See [experiment status](../STATUS.md).
+The matched controls and strength sweep are complete. Test direction subsets next. Then compare positive and negative strengths against matched random directions. Choose at most one challenger before opening the reserved questions. See [experiment status](../STATUS.md).
 
 A useful failure criterion is a repeatable increase in caps or accuracy regressions. Retain those rows even if matched-success averages look favorable. A large token count does not by itself identify a reasoning loop.

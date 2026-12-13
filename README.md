@@ -2,7 +2,7 @@
 
 **How much of a model's shorter reasoning can we recover from a few attention directions?**
 
-We compared Qwen4-35B-A3B with Swift-Qwen4, extracted weight differences without further training, and tested them on a fixed quantized backbone. The most useful candidate so far, **adaptive1**, stores 119 directions in 3.39 MiB. On 24 fresh discovery problems it generated **14.53% fewer tokens** while both models answered 24/24 correctly. That is a small math experiment. Across five matched random edits, adaptive1 used 9.68% fewer tokens than their mean, though one seed used fewer still. [E09 plans](evidence/README.md#e09) · [E10 trials](evidence/README.md#e10) · [E12 controls](evidence/README.md#e12)
+We compared Qwen4-35B-A3B with Swift-Qwen4, extracted weight differences without further training, and tested them on a fixed quantized backbone. The most useful candidate so far, **adaptive1**, stores 119 directions in 3.39 MiB. On 24 fresh discovery problems it generated **14.53% fewer tokens** while both models answered 24/24 correctly. That is a small math experiment. Across five matched random edits, adaptive1 used 9.68% fewer tokens than their mean, though one seed used fewer still. [E09 plans](evidence/README.md#e09) · [E10 trials](evidence/README.md#e10) · [E12 controls](evidence/README.md#e12) · [E15 strengths](evidence/README.md#e15)
 
 [Research paper · HTML](docs/index.html) · [Edit or preview](paper/README.md) · [Reproduce the experiment](REPRODUCE.md) · [Evidence index](evidence/README.md) · [Current status](STATUS.md) · [Guide for coding agents](AGENTS.md)
 
@@ -25,7 +25,7 @@ cd qwen4-weight-lab
 python tools/verify.py
 ```
 
-Python 3.10+ is sufficient. The verifier recomputes the allocation, numeric grades and paired comparisons across 828 recorded generations. To run inference, follow the [six Colab notebooks](REPRODUCE.md#rerun-the-models). The shortest path to Stage 4 is 02 → 03a → 04.
+Python 3.10+ is sufficient. The verifier recomputes the allocation, numeric grades and paired comparisons across 900 recorded generations. To run inference, follow the [six Colab notebooks](REPRODUCE.md#rerun-the-models). The shortest path to Stage 4 is 02 → 03a → 04.
 
 ## How Swift and this lab change Qwen4
 

@@ -1,6 +1,6 @@
 # Evidence index
 
-The first 432 discovery trials remain in E10. E12 adds 96 new trials on those same questions. Combine them once for the 528-row discovery report. Each ID names immutable measurements for a specific comparison. Follow the links in the last column to inspect the data. The verifier reads the same files. New runs belong in a new snapshot with new IDs.
+The first 432 discovery trials remain in E10. E12 adds 96 new trials on those same questions. E15 adds the final 72 strength trials. Combine E10, E12 and E15 once for 600 discovery trials. Each ID names immutable measurements for a specific comparison. Follow the links in the last column to inspect the data. The verifier reads the same files. New runs belong in a new snapshot with new IDs.
 
 | ID | Scope | Files |
 |---|---|---|
@@ -26,6 +26,16 @@ The first 432 discovery trials remain in E10. E12 adds 96 new trials on those sa
 | <a id="e14"></a>E14 | Integrity of E12–E13, independent of the original checksums | [SHA-256](SHA256SUMS.controls) |
 
 E12 contains only random46, shuffle45, shuffle46 and adaptive1_bf16. All 432 prior measurement rows agreed with the later export. The random46 miss on MATH-500 source 239 returned 22 against a key of 16 without reaching the cap. The three capped generations are already in E10.
+
+## Completed strength sweep · December 13, 2026
+
+| ID | Scope | Files |
+|---|---|---|
+| <a id="e15"></a>E15 | Scales 1.5, 1.75 and 2 on the same 24 questions | [Additional trials](04-strength-addendum.csv) |
+| <a id="e16"></a>E16 | Extracted numeric fields including the cap at MATH-500 index 142 | [Numeric audit](strength-grades.csv) |
+| <a id="e17"></a>E17 | Addendum file hashes | [SHA-256](SHA256SUMS.strength) |
+
+All 528 earlier rows matched the final 600-row export. No additional independent problems were introduced. Model exports are separate artifacts and do not add evidence of model performance.
 
 ## Keys and definitions
 
