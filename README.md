@@ -27,9 +27,13 @@ python tools/verify.py
 
 Python 3.10+ is sufficient. The verifier recomputes the allocation, numeric grades and paired comparisons across 732 recorded generations. To run inference, follow the [six Colab notebooks](REPRODUCE.md#rerun-the-models). The shortest path to Stage 4 is 02 → 03a → 04.
 
-## What the experiment tests
+## How Swift and this lab change Qwen4
 
-The intervention adds scaled singular components of the difference between two published checkpoints. The Q3 experts stay fixed while the selected attention projections are materialized in FP16. The reported 3.39 MiB is the size of the FP32 factors. It does not measure deployed model size or inference overhead.
+**Swift learns through post-training.** [UkisAI](https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B#training-approach) uses on-policy distillation to train on Qwen4’s own generations. It penalizes token choices associated with overthinking without directly rewarding shorter answers.
+
+**We edit weights directly.** We subtract the original Qwen4 weights from Swift’s published weights. For [adaptive1](docs/02-factorization.md), we use singular value decomposition (SVD) to select 119 directions from that difference and add them back to 71 original attention matrices. We write the edited weights in FP16, keep the Q3 experts fixed, and run no further training.
+
+The 3.39 MiB figure measures the stored FP32 factors. Deployed size and runtime overhead are separate questions.
 
 This project was inspired by [Sparks of Weight-Space Programming](https://rikiyat.github.io/blog/weight-space-programming/). We use a trained teacher as a source of candidate edits. Independent discovery of a reasoning mechanism, broader accuracy preservation, and runtime acceleration remain open questions.
 
