@@ -1,0 +1,1762 @@
+[
+ {
+  "layer": 0,
+  "axis": 0,
+  "name": "blk.0.ssm_beta_alpha.weight",
+  "shape": [
+   64,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": false
+ },
+ {
+  "layer": 0,
+  "axis": 0,
+  "name": "blk.0.attn_qkv_gate.weight",
+  "shape": [
+   12288,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.0077606975100934505,
+  "worst_row": 0.014508689753711224
+ },
+ {
+  "layer": 0,
+  "axis": 1,
+  "name": "blk.0.ssm_out.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007886159233748913,
+  "worst_row": 0.02623705565929413
+ },
+ {
+  "layer": 1,
+  "axis": 0,
+  "name": "blk.1.ssm_beta_alpha.weight",
+  "shape": [
+   64,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": false
+ },
+ {
+  "layer": 1,
+  "axis": 0,
+  "name": "blk.1.attn_qkv_gate.weight",
+  "shape": [
+   12288,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.008197106420993805,
+  "worst_row": 0.01339063048362732
+ },
+ {
+  "layer": 1,
+  "axis": 1,
+  "name": "blk.1.ssm_out.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007135186344385147,
+  "worst_row": 0.016372838988900185
+ },
+ {
+  "layer": 2,
+  "axis": 0,
+  "name": "blk.2.ssm_beta_alpha.weight",
+  "shape": [
+   64,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": false
+ },
+ {
+  "layer": 2,
+  "axis": 0,
+  "name": "blk.2.attn_qkv_gate.weight",
+  "shape": [
+   12288,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007570185698568821,
+  "worst_row": 0.014056200161576271
+ },
+ {
+  "layer": 2,
+  "axis": 1,
+  "name": "blk.2.ssm_out.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007170329336076975,
+  "worst_row": 0.020786309614777565
+ },
+ {
+  "layer": 3,
+  "axis": 0,
+  "name": "blk.3.attn_k.weight",
+  "shape": [
+   512,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.008520216681063175,
+  "worst_row": 0.012059818021953106
+ },
+ {
+  "layer": 3,
+  "axis": 0,
+  "name": "blk.3.attn_q.weight",
+  "shape": [
+   8192,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.0075045013800263405,
+  "worst_row": 0.011638364754617214
+ },
+ {
+  "layer": 3,
+  "axis": 0,
+  "name": "blk.3.attn_v.weight",
+  "shape": [
+   512,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.008398369885981083,
+  "worst_row": 0.012806737795472145
+ },
+ {
+  "layer": 3,
+  "axis": 1,
+  "name": "blk.3.attn_output.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007239894941449165,
+  "worst_row": 0.013676360249519348
+ },
+ {
+  "layer": 4,
+  "axis": 0,
+  "name": "blk.4.ssm_beta_alpha.weight",
+  "shape": [
+   64,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": false
+ },
+ {
+  "layer": 4,
+  "axis": 0,
+  "name": "blk.4.attn_qkv_gate.weight",
+  "shape": [
+   12288,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.00808536447584629,
+  "worst_row": 0.012630010955035686
+ },
+ {
+  "layer": 4,
+  "axis": 1,
+  "name": "blk.4.ssm_out.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007385210134088993,
+  "worst_row": 0.027760164812207222
+ },
+ {
+  "layer": 5,
+  "axis": 0,
+  "name": "blk.5.ssm_beta_alpha.weight",
+  "shape": [
+   64,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": false
+ },
+ {
+  "layer": 5,
+  "axis": 0,
+  "name": "blk.5.attn_qkv_gate.weight",
+  "shape": [
+   12288,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007785186171531677,
+  "worst_row": 0.012464347295463085
+ },
+ {
+  "layer": 5,
+  "axis": 1,
+  "name": "blk.5.ssm_out.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007383040152490139,
+  "worst_row": 0.018871454522013664
+ },
+ {
+  "layer": 6,
+  "axis": 0,
+  "name": "blk.6.ssm_beta_alpha.weight",
+  "shape": [
+   64,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": false
+ },
+ {
+  "layer": 6,
+  "axis": 0,
+  "name": "blk.6.attn_qkv_gate.weight",
+  "shape": [
+   12288,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007899986580014229,
+  "worst_row": 0.012936588376760483
+ },
+ {
+  "layer": 6,
+  "axis": 1,
+  "name": "blk.6.ssm_out.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.00726012047380209,
+  "worst_row": 0.03692629933357239
+ },
+ {
+  "layer": 7,
+  "axis": 0,
+  "name": "blk.7.attn_k.weight",
+  "shape": [
+   512,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.00872962735593319,
+  "worst_row": 0.010611683130264282
+ },
+ {
+  "layer": 7,
+  "axis": 0,
+  "name": "blk.7.attn_q.weight",
+  "shape": [
+   8192,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007706971373409033,
+  "worst_row": 0.011255757883191109
+ },
+ {
+  "layer": 7,
+  "axis": 0,
+  "name": "blk.7.attn_v.weight",
+  "shape": [
+   512,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.008887525647878647,
+  "worst_row": 0.011778710409998894
+ },
+ {
+  "layer": 7,
+  "axis": 1,
+  "name": "blk.7.attn_output.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007490715943276882,
+  "worst_row": 0.013126133941113949
+ },
+ {
+  "layer": 8,
+  "axis": 0,
+  "name": "blk.8.ssm_beta_alpha.weight",
+  "shape": [
+   64,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": false
+ },
+ {
+  "layer": 8,
+  "axis": 0,
+  "name": "blk.8.attn_qkv_gate.weight",
+  "shape": [
+   12288,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007726958021521568,
+  "worst_row": 0.015226967632770538
+ },
+ {
+  "layer": 8,
+  "axis": 1,
+  "name": "blk.8.ssm_out.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007152250502258539,
+  "worst_row": 0.023698285222053528
+ },
+ {
+  "layer": 9,
+  "axis": 0,
+  "name": "blk.9.ssm_beta_alpha.weight",
+  "shape": [
+   64,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": false
+ },
+ {
+  "layer": 9,
+  "axis": 0,
+  "name": "blk.9.attn_qkv_gate.weight",
+  "shape": [
+   12288,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007626431994140148,
+  "worst_row": 0.012599669396877289
+ },
+ {
+  "layer": 9,
+  "axis": 1,
+  "name": "blk.9.ssm_out.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007089473307132721,
+  "worst_row": 0.01978091336786747
+ },
+ {
+  "layer": 10,
+  "axis": 0,
+  "name": "blk.10.ssm_beta_alpha.weight",
+  "shape": [
+   64,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": false
+ },
+ {
+  "layer": 10,
+  "axis": 0,
+  "name": "blk.10.attn_qkv_gate.weight",
+  "shape": [
+   12288,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.00762939965352416,
+  "worst_row": 0.016293548047542572
+ },
+ {
+  "layer": 10,
+  "axis": 1,
+  "name": "blk.10.ssm_out.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007209520321339369,
+  "worst_row": 0.02260322868824005
+ },
+ {
+  "layer": 11,
+  "axis": 0,
+  "name": "blk.11.attn_k.weight",
+  "shape": [
+   512,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.008245451375842094,
+  "worst_row": 0.010602890513837337
+ },
+ {
+  "layer": 11,
+  "axis": 0,
+  "name": "blk.11.attn_q.weight",
+  "shape": [
+   8192,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007536452263593674,
+  "worst_row": 0.014044897630810738
+ },
+ {
+  "layer": 11,
+  "axis": 0,
+  "name": "blk.11.attn_v.weight",
+  "shape": [
+   512,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.008259154856204987,
+  "worst_row": 0.01312323845922947
+ },
+ {
+  "layer": 11,
+  "axis": 1,
+  "name": "blk.11.attn_output.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.006932171527296305,
+  "worst_row": 0.010138098150491714
+ },
+ {
+  "layer": 12,
+  "axis": 0,
+  "name": "blk.12.ssm_beta_alpha.weight",
+  "shape": [
+   64,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": false
+ },
+ {
+  "layer": 12,
+  "axis": 0,
+  "name": "blk.12.attn_qkv_gate.weight",
+  "shape": [
+   12288,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.0076684970408678055,
+  "worst_row": 0.012929828837513924
+ },
+ {
+  "layer": 12,
+  "axis": 1,
+  "name": "blk.12.ssm_out.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007036611437797546,
+  "worst_row": 0.0114466967061162
+ },
+ {
+  "layer": 13,
+  "axis": 0,
+  "name": "blk.13.ssm_beta_alpha.weight",
+  "shape": [
+   64,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": false
+ },
+ {
+  "layer": 13,
+  "axis": 0,
+  "name": "blk.13.attn_qkv_gate.weight",
+  "shape": [
+   12288,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007516677025705576,
+  "worst_row": 0.013704427517950535
+ },
+ {
+  "layer": 13,
+  "axis": 1,
+  "name": "blk.13.ssm_out.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007044681813567877,
+  "worst_row": 0.010332271456718445
+ },
+ {
+  "layer": 14,
+  "axis": 0,
+  "name": "blk.14.ssm_beta_alpha.weight",
+  "shape": [
+   64,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": false
+ },
+ {
+  "layer": 14,
+  "axis": 0,
+  "name": "blk.14.attn_qkv_gate.weight",
+  "shape": [
+   12288,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.00789743009954691,
+  "worst_row": 0.024213436990976334
+ },
+ {
+  "layer": 14,
+  "axis": 1,
+  "name": "blk.14.ssm_out.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007462367415428162,
+  "worst_row": 0.011791396886110306
+ },
+ {
+  "layer": 15,
+  "axis": 0,
+  "name": "blk.15.attn_k.weight",
+  "shape": [
+   512,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.008476057089865208,
+  "worst_row": 0.011137989349663258
+ },
+ {
+  "layer": 15,
+  "axis": 0,
+  "name": "blk.15.attn_q.weight",
+  "shape": [
+   8192,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007628925144672394,
+  "worst_row": 0.012930488213896751
+ },
+ {
+  "layer": 15,
+  "axis": 0,
+  "name": "blk.15.attn_v.weight",
+  "shape": [
+   512,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.008454590104520321,
+  "worst_row": 0.013660023920238018
+ },
+ {
+  "layer": 15,
+  "axis": 1,
+  "name": "blk.15.attn_output.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007390952669084072,
+  "worst_row": 0.010842873714864254
+ },
+ {
+  "layer": 16,
+  "axis": 0,
+  "name": "blk.16.ssm_beta_alpha.weight",
+  "shape": [
+   64,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": false
+ },
+ {
+  "layer": 16,
+  "axis": 0,
+  "name": "blk.16.attn_qkv_gate.weight",
+  "shape": [
+   12288,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.008055614307522774,
+  "worst_row": 0.01884092576801777
+ },
+ {
+  "layer": 16,
+  "axis": 1,
+  "name": "blk.16.ssm_out.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007090989965945482,
+  "worst_row": 0.011121616698801517
+ },
+ {
+  "layer": 17,
+  "axis": 0,
+  "name": "blk.17.ssm_beta_alpha.weight",
+  "shape": [
+   64,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": false
+ },
+ {
+  "layer": 17,
+  "axis": 0,
+  "name": "blk.17.attn_qkv_gate.weight",
+  "shape": [
+   12288,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.008031755685806274,
+  "worst_row": 0.014396498911082745
+ },
+ {
+  "layer": 17,
+  "axis": 1,
+  "name": "blk.17.ssm_out.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.00716899149119854,
+  "worst_row": 0.011415748856961727
+ },
+ {
+  "layer": 18,
+  "axis": 0,
+  "name": "blk.18.ssm_beta_alpha.weight",
+  "shape": [
+   64,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": false
+ },
+ {
+  "layer": 18,
+  "axis": 0,
+  "name": "blk.18.attn_qkv_gate.weight",
+  "shape": [
+   12288,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.00790894590318203,
+  "worst_row": 0.025592109188437462
+ },
+ {
+  "layer": 18,
+  "axis": 1,
+  "name": "blk.18.ssm_out.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007766301743686199,
+  "worst_row": 0.013908423483371735
+ },
+ {
+  "layer": 19,
+  "axis": 0,
+  "name": "blk.19.attn_k.weight",
+  "shape": [
+   512,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.008994040079414845,
+  "worst_row": 0.012315954081714153
+ },
+ {
+  "layer": 19,
+  "axis": 0,
+  "name": "blk.19.attn_q.weight",
+  "shape": [
+   8192,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007530351169407368,
+  "worst_row": 0.01206349115818739
+ },
+ {
+  "layer": 19,
+  "axis": 0,
+  "name": "blk.19.attn_v.weight",
+  "shape": [
+   512,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.008058997802436352,
+  "worst_row": 0.011457241140305996
+ },
+ {
+  "layer": 19,
+  "axis": 1,
+  "name": "blk.19.attn_output.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.006683817598968744,
+  "worst_row": 0.008607927709817886
+ },
+ {
+  "layer": 20,
+  "axis": 0,
+  "name": "blk.20.ssm_beta_alpha.weight",
+  "shape": [
+   64,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": false
+ },
+ {
+  "layer": 20,
+  "axis": 0,
+  "name": "blk.20.attn_qkv_gate.weight",
+  "shape": [
+   12288,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.008003191091120243,
+  "worst_row": 0.015638701617717743
+ },
+ {
+  "layer": 20,
+  "axis": 1,
+  "name": "blk.20.ssm_out.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007100345566868782,
+  "worst_row": 0.011318857781589031
+ },
+ {
+  "layer": 21,
+  "axis": 0,
+  "name": "blk.21.ssm_beta_alpha.weight",
+  "shape": [
+   64,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": false
+ },
+ {
+  "layer": 21,
+  "axis": 0,
+  "name": "blk.21.attn_qkv_gate.weight",
+  "shape": [
+   12288,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007889204658567905,
+  "worst_row": 0.014644486829638481
+ },
+ {
+  "layer": 21,
+  "axis": 1,
+  "name": "blk.21.ssm_out.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007213268894702196,
+  "worst_row": 0.012948933988809586
+ },
+ {
+  "layer": 22,
+  "axis": 0,
+  "name": "blk.22.ssm_beta_alpha.weight",
+  "shape": [
+   64,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": false
+ },
+ {
+  "layer": 22,
+  "axis": 0,
+  "name": "blk.22.attn_qkv_gate.weight",
+  "shape": [
+   12288,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.0081038698554039,
+  "worst_row": 0.01418034452944994
+ },
+ {
+  "layer": 22,
+  "axis": 1,
+  "name": "blk.22.ssm_out.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007251942064613104,
+  "worst_row": 0.011568044312298298
+ },
+ {
+  "layer": 23,
+  "axis": 0,
+  "name": "blk.23.attn_k.weight",
+  "shape": [
+   512,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.00872928835451603,
+  "worst_row": 0.014027494005858898
+ },
+ {
+  "layer": 23,
+  "axis": 0,
+  "name": "blk.23.attn_q.weight",
+  "shape": [
+   8192,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007716048508882523,
+  "worst_row": 0.012325483374297619
+ },
+ {
+  "layer": 23,
+  "axis": 0,
+  "name": "blk.23.attn_v.weight",
+  "shape": [
+   512,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.008600480854511261,
+  "worst_row": 0.013188693672418594
+ },
+ {
+  "layer": 23,
+  "axis": 1,
+  "name": "blk.23.attn_output.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007166058756411076,
+  "worst_row": 0.011938479728996754
+ },
+ {
+  "layer": 24,
+  "axis": 0,
+  "name": "blk.24.ssm_beta_alpha.weight",
+  "shape": [
+   64,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": false
+ },
+ {
+  "layer": 24,
+  "axis": 0,
+  "name": "blk.24.attn_qkv_gate.weight",
+  "shape": [
+   12288,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.00834100041538477,
+  "worst_row": 0.01267203874886036
+ },
+ {
+  "layer": 24,
+  "axis": 1,
+  "name": "blk.24.ssm_out.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007085239049047232,
+  "worst_row": 0.009670314379036427
+ },
+ {
+  "layer": 25,
+  "axis": 0,
+  "name": "blk.25.ssm_beta_alpha.weight",
+  "shape": [
+   64,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": false
+ },
+ {
+  "layer": 25,
+  "axis": 0,
+  "name": "blk.25.attn_qkv_gate.weight",
+  "shape": [
+   12288,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.008139720186591148,
+  "worst_row": 0.02653849497437477
+ },
+ {
+  "layer": 25,
+  "axis": 1,
+  "name": "blk.25.ssm_out.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.008163399063050747,
+  "worst_row": 0.013592136092483997
+ },
+ {
+  "layer": 26,
+  "axis": 0,
+  "name": "blk.26.ssm_beta_alpha.weight",
+  "shape": [
+   64,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": false
+ },
+ {
+  "layer": 26,
+  "axis": 0,
+  "name": "blk.26.attn_qkv_gate.weight",
+  "shape": [
+   12288,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007855811156332493,
+  "worst_row": 0.016704091802239418
+ },
+ {
+  "layer": 26,
+  "axis": 1,
+  "name": "blk.26.ssm_out.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.0073402151465415955,
+  "worst_row": 0.0160658098757267
+ },
+ {
+  "layer": 27,
+  "axis": 0,
+  "name": "blk.27.attn_k.weight",
+  "shape": [
+   512,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.009402773343026638,
+  "worst_row": 0.012401282787322998
+ },
+ {
+  "layer": 27,
+  "axis": 0,
+  "name": "blk.27.attn_q.weight",
+  "shape": [
+   8192,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.00813793670386076,
+  "worst_row": 0.014133714139461517
+ },
+ {
+  "layer": 27,
+  "axis": 0,
+  "name": "blk.27.attn_v.weight",
+  "shape": [
+   512,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.009492897428572178,
+  "worst_row": 0.012822319753468037
+ },
+ {
+  "layer": 27,
+  "axis": 1,
+  "name": "blk.27.attn_output.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007262790575623512,
+  "worst_row": 0.011581185273826122
+ },
+ {
+  "layer": 28,
+  "axis": 0,
+  "name": "blk.28.ssm_beta_alpha.weight",
+  "shape": [
+   64,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": false
+ },
+ {
+  "layer": 28,
+  "axis": 0,
+  "name": "blk.28.attn_qkv_gate.weight",
+  "shape": [
+   12288,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007932169362902641,
+  "worst_row": 0.0144386887550354
+ },
+ {
+  "layer": 28,
+  "axis": 1,
+  "name": "blk.28.ssm_out.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007210457697510719,
+  "worst_row": 0.01834760420024395
+ },
+ {
+  "layer": 29,
+  "axis": 0,
+  "name": "blk.29.ssm_beta_alpha.weight",
+  "shape": [
+   64,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": false
+ },
+ {
+  "layer": 29,
+  "axis": 0,
+  "name": "blk.29.attn_qkv_gate.weight",
+  "shape": [
+   12288,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007950219325721264,
+  "worst_row": 0.025597495958209038
+ },
+ {
+  "layer": 29,
+  "axis": 1,
+  "name": "blk.29.ssm_out.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007723805960267782,
+  "worst_row": 0.01276853121817112
+ },
+ {
+  "layer": 30,
+  "axis": 0,
+  "name": "blk.30.ssm_beta_alpha.weight",
+  "shape": [
+   64,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": false
+ },
+ {
+  "layer": 30,
+  "axis": 0,
+  "name": "blk.30.attn_qkv_gate.weight",
+  "shape": [
+   12288,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.008186457678675652,
+  "worst_row": 0.018059764057397842
+ },
+ {
+  "layer": 30,
+  "axis": 1,
+  "name": "blk.30.ssm_out.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007190030533820391,
+  "worst_row": 0.010786990635097027
+ },
+ {
+  "layer": 31,
+  "axis": 0,
+  "name": "blk.31.attn_k.weight",
+  "shape": [
+   512,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.009592406451702118,
+  "worst_row": 0.012269808910787106
+ },
+ {
+  "layer": 31,
+  "axis": 0,
+  "name": "blk.31.attn_q.weight",
+  "shape": [
+   8192,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.008053235709667206,
+  "worst_row": 0.01306794211268425
+ },
+ {
+  "layer": 31,
+  "axis": 0,
+  "name": "blk.31.attn_v.weight",
+  "shape": [
+   512,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.009585077874362469,
+  "worst_row": 0.014063986018300056
+ },
+ {
+  "layer": 31,
+  "axis": 1,
+  "name": "blk.31.attn_output.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007546545937657356,
+  "worst_row": 0.014014258980751038
+ },
+ {
+  "layer": 32,
+  "axis": 0,
+  "name": "blk.32.ssm_beta_alpha.weight",
+  "shape": [
+   64,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": false
+ },
+ {
+  "layer": 32,
+  "axis": 0,
+  "name": "blk.32.attn_qkv_gate.weight",
+  "shape": [
+   12288,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.008198204450309277,
+  "worst_row": 0.013410747051239014
+ },
+ {
+  "layer": 32,
+  "axis": 1,
+  "name": "blk.32.ssm_out.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.0073172966949641705,
+  "worst_row": 0.010800703428685665
+ },
+ {
+  "layer": 33,
+  "axis": 0,
+  "name": "blk.33.ssm_beta_alpha.weight",
+  "shape": [
+   64,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": false
+ },
+ {
+  "layer": 33,
+  "axis": 0,
+  "name": "blk.33.attn_qkv_gate.weight",
+  "shape": [
+   12288,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007838662713766098,
+  "worst_row": 0.01783325895667076
+ },
+ {
+  "layer": 33,
+  "axis": 1,
+  "name": "blk.33.ssm_out.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.008017160929739475,
+  "worst_row": 0.01368031743913889
+ },
+ {
+  "layer": 34,
+  "axis": 0,
+  "name": "blk.34.ssm_beta_alpha.weight",
+  "shape": [
+   64,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": false
+ },
+ {
+  "layer": 34,
+  "axis": 0,
+  "name": "blk.34.attn_qkv_gate.weight",
+  "shape": [
+   12288,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.008426066488027573,
+  "worst_row": 0.018330032005906105
+ },
+ {
+  "layer": 34,
+  "axis": 1,
+  "name": "blk.34.ssm_out.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007584088481962681,
+  "worst_row": 0.012357592582702637
+ },
+ {
+  "layer": 35,
+  "axis": 0,
+  "name": "blk.35.attn_k.weight",
+  "shape": [
+   512,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.009985070675611496,
+  "worst_row": 0.013355560600757599
+ },
+ {
+  "layer": 35,
+  "axis": 0,
+  "name": "blk.35.attn_q.weight",
+  "shape": [
+   8192,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.008728999644517899,
+  "worst_row": 0.014505931176245213
+ },
+ {
+  "layer": 35,
+  "axis": 0,
+  "name": "blk.35.attn_v.weight",
+  "shape": [
+   512,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.008821357041597366,
+  "worst_row": 0.01174020767211914
+ },
+ {
+  "layer": 35,
+  "axis": 1,
+  "name": "blk.35.attn_output.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.0070046610198915005,
+  "worst_row": 0.008746135979890823
+ },
+ {
+  "layer": 36,
+  "axis": 0,
+  "name": "blk.36.ssm_beta_alpha.weight",
+  "shape": [
+   64,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": false
+ },
+ {
+  "layer": 36,
+  "axis": 0,
+  "name": "blk.36.attn_qkv_gate.weight",
+  "shape": [
+   12288,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.008585621602833271,
+  "worst_row": 0.015701616182923317
+ },
+ {
+  "layer": 36,
+  "axis": 1,
+  "name": "blk.36.ssm_out.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.0068004499189555645,
+  "worst_row": 0.013068541884422302
+ },
+ {
+  "layer": 37,
+  "axis": 0,
+  "name": "blk.37.ssm_beta_alpha.weight",
+  "shape": [
+   64,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": false
+ },
+ {
+  "layer": 37,
+  "axis": 0,
+  "name": "blk.37.attn_qkv_gate.weight",
+  "shape": [
+   12288,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.008159628137946129,
+  "worst_row": 0.031627800315618515
+ },
+ {
+  "layer": 37,
+  "axis": 1,
+  "name": "blk.37.ssm_out.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007737950421869755,
+  "worst_row": 0.016197560355067253
+ },
+ {
+  "layer": 38,
+  "axis": 0,
+  "name": "blk.38.ssm_beta_alpha.weight",
+  "shape": [
+   64,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": false
+ },
+ {
+  "layer": 38,
+  "axis": 0,
+  "name": "blk.38.attn_qkv_gate.weight",
+  "shape": [
+   12288,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.008864915929734707,
+  "worst_row": 0.03542693331837654
+ },
+ {
+  "layer": 38,
+  "axis": 1,
+  "name": "blk.38.ssm_out.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007730875164270401,
+  "worst_row": 0.013366899453103542
+ },
+ {
+  "layer": 39,
+  "axis": 0,
+  "name": "blk.39.attn_k.weight",
+  "shape": [
+   512,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.00972270779311657,
+  "worst_row": 0.012524529360234737
+ },
+ {
+  "layer": 39,
+  "axis": 0,
+  "name": "blk.39.attn_q.weight",
+  "shape": [
+   8192,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.008271748200058937,
+  "worst_row": 0.018017835915088654
+ },
+ {
+  "layer": 39,
+  "axis": 0,
+  "name": "blk.39.attn_v.weight",
+  "shape": [
+   512,
+   2048
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.010124548338353634,
+  "worst_row": 0.01458961796015501
+ },
+ {
+  "layer": 39,
+  "axis": 1,
+  "name": "blk.39.attn_output.weight",
+  "shape": [
+   2048,
+   4096
+  ],
+  "dtype": "8",
+  "decoder": "python",
+  "match": true,
+  "relative": 0.007611377630382776,
+  "worst_row": 0.013533494435250759
+ }
+]

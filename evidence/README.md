@@ -1,0 +1,31 @@
+# Evidence index
+
+Snapshot of the 432-row discovery report and the two earlier generation runs. Each ID names immutable measurements for a specific comparison. Follow the links in the last column to inspect the data. The verifier reads the same files. New runs belong in a new snapshot with new IDs.
+
+| ID | Scope | Files |
+|---|---|---|
+| <a id="e00"></a>E00 | Model, tokenizer, dataset and llama.cpp revisions, hardware and decoding settings | [Provenance](00-provenance.json) |
+| <a id="e01"></a>E01 | 12 pilot and 11,918 full comparison units | [Pilot](01-pilot.csv) · [Full CSV, gzip](01-scan.csv.gz) |
+| <a id="e02"></a>E02 | Ordered changed matrix keys, shapes, source checksums and fits | [Spectra](02-spectra.csv) · [Extraction manifest](02-manifest.json) |
+| <a id="e03"></a>E03 | 128 estimated singular values per matrix, in E02 order | [Values, gzip](02-singular-values.csv.gz) |
+| <a id="e04"></a>E04 | 1,485 within-family comparisons and 90 precision summaries | [Alignment](03-alignment.csv) · [Precision](03-precision.csv) |
+| <a id="e05"></a>E05 | Published Q3 pair, 2 × 20 questions | [Trials](03-pair.csv) |
+| <a id="e06"></a>E06 | GGUF projection matching, 100 accepted and 30 unrelated candidates | [Layout checks](03-layout.json) |
+| <a id="e07"></a>E07 | Controlled Q3, 13 × 20 questions | [Trials](03-controlled.csv) · [Plans](03-plans.json) |
+| <a id="e08"></a>E08 | Numeric answer audit for every generation | [Grades](grades.csv) |
+| <a id="e09"></a>E09 | Discovery plan registry, 70 available variants | [Catalog](04-catalog.csv) · [Plans](04-plans.json) |
+| <a id="e10"></a>E10 | Discovery results, 18 completed variants × 24 questions | [Trials](04-discovery.csv) |
+| <a id="e11"></a>E11 | File integrity across E00–E10 | [SHA-256](SHA256SUMS) |
+
+## Keys and definitions
+
+- Join trials to grades by experiment, name and task. Experiment values are pair, control and discovery. Match variants by suite and source_index. The local task number resets across experiments.
+- Original question text and generated completions are omitted. Recover prompts from the pinned public datasets using source_index. Grades contain the extracted numeric field. A blank means no value was extracted. An answer at the cap fails even if a number is present.
+- correct is the numeric score, original_correct the logged score. Exactly one correction applies to E07, layer39_r1, GSM8K index 27. The raw field was 16.00 and the key was 16. No token or timing fields changed.
+- tokens counts generated tokens. thinking_tokens counts token IDs before the closing thinking marker. Blanks are unavailable. E05 has no separate thinking count. Generation seconds exclude model loading and rewriting. requested_layers is a server argument, not a measurement of VRAM.
+- The cap is 4,096 tokens. The original implementation flags responses reaching that count and server-reported limits. A long answer by itself does not establish a loop.
+- delta is a Frobenius norm and delta2 its square. Rank energy is a fraction. Per-matrix SHA-256 entries refer to the original local factor artifacts, not downloadable model files.
+- The rank vector is indexed by E02 manifest ID. For SVD plans, skip is the inclusive start and ranks the exclusive end of retained components. Exact mode replaces entire matrices. Factor MiB excludes metadata and is distinct from the materialized model size.
+- The precision and spectral tables describe weights. The generation tables describe behavior. Each question is the unit for paired inference. A second seed or variant on that question is not another independent problem.
+
+Run `python tools/verify.py` from the repository root. SHA256SUMS covers data files. The evidence snapshot excludes live session IDs, signed URLs, model files, credentials and personal Drive paths.

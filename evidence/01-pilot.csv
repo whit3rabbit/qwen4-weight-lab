@@ -1,0 +1,13 @@
+key,expert,layer,group,base,delta,relative,bytes,ndim
+model.language_model.layers.0.mlp.experts.down_proj,0.0,0,down,26.606746673583984,0.0,0.0,2097152,2
+model.language_model.layers.0.mlp.experts.down_proj,1.0,0,down,26.92735481262207,0.0,0.0,2097152,2
+model.language_model.layers.0.mlp.gate.weight,,0,routers,24.4600887298584,0.0,0.0,1048576,2
+model.language_model.layers.20.mlp.experts.down_proj,0.0,20,down,26.505420684814453,0.0,0.0,2097152,2
+model.language_model.layers.20.mlp.experts.down_proj,1.0,20,down,26.855093002319336,0.0,0.0,2097152,2
+model.language_model.layers.20.mlp.gate.weight,,20,routers,16.875028610229492,0.0,0.0,1048576,2
+model.language_model.layers.39.mlp.experts.down_proj,0.0,39,down,29.524171829223633,0.0,0.0,2097152,2
+model.language_model.layers.39.mlp.experts.down_proj,1.0,39,down,28.560056686401367,0.0,0.0,2097152,2
+model.language_model.layers.39.mlp.gate.weight,,39,routers,10.251574516296387,0.0,0.0,1048576,2
+mtp.layers.0.mlp.experts.down_proj,0.0,0,down,33.12255096435547,0.0,0.0,2097152,2
+mtp.layers.0.mlp.experts.down_proj,1.0,0,down,32.85465621948242,0.0,0.0,2097152,2
+mtp.layers.0.mlp.gate.weight,,0,routers,12.940422058105469,0.0,0.0,1048576,2

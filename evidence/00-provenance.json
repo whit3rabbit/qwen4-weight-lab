@@ -1,0 +1,113 @@
+{
+  "scan": {
+    "repos": [
+      "Qwen/Qwen4-35B-A3B",
+      "ukisai/Swift-Qwen4-35B-A3B"
+    ],
+    "revisions": [
+      "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "b4be5d497ee6c2ac6312aa32f88fdfead364422e"
+    ],
+    "scope": "all",
+    "top": 65,
+    "rank": 16,
+    "bench": false
+  },
+  "sha256_full_scan_uncompressed": "fe5115278f43a5c3da8e5be2b7efa623a68f0901f4626d71c032276b01d8103d",
+  "pair": {
+    "context": 6144,
+    "cap": 4096,
+    "seed": 42,
+    "effort": "xhigh",
+    "gpu": "Tesla T4, 14910 MiB, 15360 MiB",
+    "prompt_hash": "6f263cc8c7a88003",
+    "models": {
+      "base": {
+        "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+        "sha": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+        "files": [
+          [
+            "UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+            19360743520
+          ],
+          [
+            "UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00002-of-00002.gguf",
+            11520258240
+          ]
+        ]
+      },
+      "swift": {
+        "repo": "ukisai/Swift-Qwen4-35B-A3B-GGUF",
+        "sha": "660ec6cb76afef682697c24d03c331ee2d9c0d05",
+        "files": [
+          [
+            "Q3_K_XL/Swift-Qwen4-35B-A3B-Q3_K_XL-00001-of-00002.gguf",
+            19360743392
+          ],
+          [
+            "Q3_K_XL/Swift-Qwen4-35B-A3B-Q3_K_XL-00002-of-00002.gguf",
+            11520258240
+          ]
+        ]
+      }
+    },
+    "dsrev": "740312add88f781978c0658806c59bc2815b9866",
+    "commit": "e73bdeb3436c60a96ed02f8649078298ee5deea1"
+  },
+  "control": {
+    "context": 6144,
+    "cap": 4096,
+    "seed": 42,
+    "effort": "xhigh",
+    "gpu": "Tesla T4, 14910 MiB, 15360 MiB",
+    "prompt_hash": "9519e1b3d3d1b450",
+    "models": {
+      "base": {
+        "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+        "sha": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+        "files": [
+          [
+            "UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+            19360743520
+          ],
+          [
+            "UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00002-of-00002.gguf",
+            11520258240
+          ]
+        ]
+      }
+    },
+    "dsrev": "740312add88f781978c0658806c59bc2815b9866",
+    "commit": "e73bdeb3436c60a96ed02f8649078298ee5deea1"
+  },
+  "discovery": {
+    "context": 6144,
+    "cap": 4096,
+    "seed": 42,
+    "effort": "xhigh",
+    "gpu": "Tesla T4, 14910 MiB, 15360 MiB",
+    "prompt_hash": "873974829603affe",
+    "protocol": "adaptive-v1",
+    "phase": "DISCOVERY",
+    "models": {
+      "base": {
+        "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+        "sha": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+        "files": [
+          [
+            "UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+            19360743520
+          ],
+          [
+            "UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00002-of-00002.gguf",
+            11520258240
+          ]
+        ]
+      }
+    },
+    "commit": "e73bdeb3436c60a96ed02f8649078298ee5deea1",
+    "gsm": "740312add88f781978c0658806c59bc2815b9866",
+    "math": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+    "source": "e60533f5f3288f36"
+  }
+}
