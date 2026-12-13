@@ -4,7 +4,7 @@
 
 We compared Qwen4-35B-A3B with Swift-Qwen4, extracted weight differences without further training, and tested them on a fixed quantized backbone. The most useful candidate so far, **adaptive1**, stores 119 directions in 3.39 MiB. On 24 fresh discovery problems it generated **14.53% fewer tokens** while both models answered 24/24 correctly. That is a small math experiment. A randomized control also beat this candidate on total tokens. [E09 plans](evidence/README.md#e09) · [E10 trials](evidence/README.md#e10)
 
-[Reproduce the experiment](REPRODUCE.md) · [Evidence index](evidence/README.md) · [Current status](STATUS.md) · [Guide for coding agents](AGENTS.md)
+[Research paper · HTML](docs/index.html) · [Edit or preview](paper/README.md) · [Reproduce the experiment](REPRODUCE.md) · [Evidence index](evidence/README.md) · [Current status](STATUS.md) · [Guide for coding agents](AGENTS.md)
 
 ![Strength sweep, total generated tokens across the same 24 questions](docs/strength.svg)
 
