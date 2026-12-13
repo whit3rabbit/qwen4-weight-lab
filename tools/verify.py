@@ -98,11 +98,16 @@ def spectra(changed):
 def trials(name, count, variants, reference):
     plans = obj("04-plans.json")
     label = name.split("-")[1].split(".")[0].replace("controlled", "control")
-    answers = {(x["name"], x["task"]): x for x in rows("grades.csv") if x["experiment"] == label}
+    inputs = rows(name)
+    grades = rows("grades.csv")
+    if label == "discovery":
+        inputs += rows("04-controls-addendum.csv")
+        grades += rows("controls-grades.csv")
+    answers = {(x["name"], x["task"]): x for x in grades if x["experiment"] == label}
     check(len(answers)==count*variants, "answer coverage")
     groups = {}
     fixes = []
-    for row in rows(name):
+    for row in inputs:
         n = row["name"]
         q = (row["suite"], int(row["source_index"]))
         grade = answers[n, row["task"]]
@@ -140,13 +145,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--reference",default="base",help="Stage 4 comparison variant")
     args = parser.parse_args()
-    for line in (E/"SHA256SUMS").read_text().splitlines():
+    for line in ((E/"SHA256SUMS").read_text()+"\n"+(E/"SHA256SUMS.controls").read_text()).splitlines():
+        if not line.strip():
+            continue
         digest, name = line.split("  ",1)
         check(hashlib.sha256((E/name).read_bytes()).hexdigest()==digest, name)
     spectra(scan())
     pair = trials("03-pair.csv",20,2,"base")
     control = trials("03-controlled.csv",20,13,"base")
-    discovery = trials("04-discovery.csv",24,18,args.reference)
+    discovery = trials("04-discovery.csv",24,22,args.reference)
     check(not (set(pair["base"]) & set(control["base"])), "stage 3 overlap")
     check(not ((set(pair["base"]) | set(control["base"])) & set(discovery["base"])), "stage 4 overlap")
     for p in (ROOT/"notebooks").glob("*.ipynb"):
@@ -160,7 +167,17 @@ def main():
         for url in re.findall(r"\]\(([^)]+)\)",p.read_text()):
             if "://" not in url:
                 check((p.parent/url.split("#")[0]).exists(),f"broken link {p} {url}")
-    print("\nVerified 732 measurements. Raw response extraction and live CUDA inference are outside this check.")
+    ref = discovery["adaptive1"]
+    for family in ("random", "shuffle"):
+        seeds = [discovery[f"{family}{i}"] for i in range(42,47)]
+        means = {k:sum(int(g[k]["tokens"]) for g in seeds)/5 for k in ref}
+        wins = sum(int(ref[k]["tokens"]) < means[k] for k in ref)
+        ratio = 1 - sum(int(x["tokens"]) for x in ref.values())/sum(means.values())
+        print(f"E12  {family} mean {sum(means.values()):,.1f} tokens, adaptive1 shorter on {wins}/24, savings {ratio:.2%}")
+    bf = discovery["adaptive1_bf16"]
+    diff = [int(ref[k]["tokens"])-int(bf[k]["tokens"]) for k in ref]
+    print(f"E12  BF16 rounding saves {sum(diff)} vs adaptive1, shorter {sum(x>0 for x in diff)}, tied {diff.count(0)}, longer {sum(x<0 for x in diff)}")
+    print("\nVerified 828 measurements. Raw response extraction and live CUDA inference are outside this check.")
 
 
 if __name__=="__main__":

@@ -1,6 +1,6 @@
 # 04 · Does the 3.39 MiB allocation replicate?
 
-[Stage 4 Colab source](../notebooks/04_adaptive1.ipynb) · [E09 plans](../evidence/README.md#e09) · [E10 measurements](../evidence/README.md#e10)
+[Stage 4 Colab source](../notebooks/04_adaptive1.ipynb) · [E09 plans](../evidence/README.md#e09) · [E10 measurements](../evidence/README.md#e10) · [E12 completed controls](../evidence/README.md#e12)
 
 We froze adaptive1 after the Stage 3 screen and selected fresh discovery questions. Twelve came from GSM8K after excluding the first 40. Twelve came from MATH-500 levels 4 and 5, restricted to plain integer answers without Asymptote diagrams. We deduplicated normalized text and split by deterministic hash before taking questions. The holdout remains separate. These results describe a small, selected subset.
 
@@ -24,10 +24,22 @@ The discovery notebook's stratified paired bootstrap interval for total savings 
 | selected1 | 24/24 | 16.22% | One direction per selected matrix, 1.98 MiB |
 | uniform1 | 23/24 | −9.18% | A capped answer reverses the result |
 | exact | 23/24 | −15.42% | One cap, despite 6.02% savings on 23 matched successes |
-| random42–45 | 24/24 each | −5.86% to 16.40% | Permutations can also shorten responses |
-| shuffle42–44 | 23–24/24 | −10.33% to 13.57% | Allocation sensitivity remains unresolved |
+| random42–46 | 119/120 | −5.86% to 16.40% | Four perfect runs, one uncapped error |
+| shuffle42–46 | 119/120 | −10.33% to 14.95% | One capped trial |
+| adaptive1_bf16 | 24/24 | 17.10% | Same allocation, rounded through BF16 before FP16 storage |
 
-Selected1 saved 222 more tokens than adaptive1 overall. On MATH-500 source 142 alone it saved 767 more. Random45 beat adaptive1 by 246 tokens overall, yet adaptive1 was shorter on 17 of their 24 paired questions. The four fixed random controls averaged 12,123.25 tokens. Adaptive1 used 7.42% fewer than that mean. The random seeds are perturbation controls on the same prompts. They do not quadruple the sample size.
+Selected1 saved 222 more tokens than adaptive1 overall. On MATH-500 source 142 alone it saved 767 more. Random45 beat adaptive1 by 246 tokens overall, yet adaptive1 was shorter on 17 of their 24 paired questions. The five fixed random controls averaged 12,426.6 tokens across the same 24 questions including failures. Adaptive1 used 9.68% fewer than that mean and was shorter on 21 of 24 questions when compared with the per-question seed average. Shuffling ranks among equal-shaped matrices gave a five-seed mean of 12,280.4 tokens. Adaptive1 used 8.60% fewer and was shorter on 17 of 24 questions. The random seeds are perturbation controls on the same prompts. They do not quadruple the sample size.
+
+## The rounding control
+
+Rounding the merged adaptive1 weights through BF16 before FP16 storage produced 10,887 total tokens and 5,727 thinking tokens, down 17.10% and 28.90% from base. This tests offline rounding, not BF16 inference throughput. The recorded randomized control miss was numerical, not a cap or missing format. [E12](../evidence/README.md#e12) · [E13](../evidence/README.md#e13)
+
+| Relative to base | GSM8K (12) | MATH-500 subset (12) | All (24) |
+|---|---:|---:|---:|
+| adaptive1 | 15.23% | 14.37% | 14.53% |
+| adaptive1_bf16 | 8.11% | 19.12% | 17.10% |
+
+Against adaptive1 directly, rounding saved 337 tokens overall but shortened only six answers, lengthened 15 and tied three. MATH-500 source 421 alone saved 369 tokens. Removing that question reverses the ranking. The direct paired bootstrap interval for savings was −9.16% to +11.09%. Keep adaptive1 as the primary candidate. No winner was confirmed on independent data.
 
 ## Change the sign, keep the factors
 
@@ -48,6 +60,6 @@ Every listed scale solved all 24 questions. Four MATH-500 problems (498, 142, 42
 
 ## Next experiment
 
-Finish the matched controls and the three larger positive strengths on the same discovery questions. Then compare positive and negative strengths against matched random directions. Choose at most one challenger before opening the reserved questions. See [experiment status](../STATUS.md).
+The matched controls are complete. Run the three larger positive strengths on the same discovery questions. Then compare positive and negative strengths against matched random directions. Choose at most one challenger before opening the reserved questions. See [experiment status](../STATUS.md).
 
 A useful failure criterion is a repeatable increase in caps or accuracy regressions. Retain those rows even if matched-success averages look favorable. A large token count does not by itself identify a reasoning loop.

@@ -1,6 +1,6 @@
 # Evidence index
 
-Snapshot of the 432-row discovery report and the two earlier generation runs. Each ID names immutable measurements for a specific comparison. Follow the links in the last column to inspect the data. The verifier reads the same files. New runs belong in a new snapshot with new IDs.
+The first 432 discovery trials remain in E10. E12 adds 96 new trials on those same questions. Combine them once for the 528-row discovery report. Each ID names immutable measurements for a specific comparison. Follow the links in the last column to inspect the data. The verifier reads the same files. New runs belong in a new snapshot with new IDs.
 
 | ID | Scope | Files |
 |---|---|---|
@@ -12,10 +12,20 @@ Snapshot of the 432-row discovery report and the two earlier generation runs. Ea
 | <a id="e05"></a>E05 | Published Q3 pair, 2 × 20 questions | [Trials](03-pair.csv) |
 | <a id="e06"></a>E06 | GGUF projection matching, 100 accepted and 30 unrelated candidates | [Layout checks](03-layout.json) |
 | <a id="e07"></a>E07 | Controlled Q3, 13 × 20 questions | [Trials](03-controlled.csv) · [Plans](03-plans.json) |
-| <a id="e08"></a>E08 | Numeric answer audit for every generation | [Grades](grades.csv) |
+| <a id="e08"></a>E08 | Numeric audit for the original 732 generations | [Grades](grades.csv) |
 | <a id="e09"></a>E09 | Discovery plan registry, 70 available variants | [Catalog](04-catalog.csv) · [Plans](04-plans.json) |
 | <a id="e10"></a>E10 | Discovery results, 18 completed variants × 24 questions | [Trials](04-discovery.csv) |
 | <a id="e11"></a>E11 | File integrity across E00–E10 | [SHA-256](SHA256SUMS) |
+
+## Completed controls · December 13, 2026
+
+| ID | Scope | Files |
+|---|---|---|
+| <a id="e12"></a>E12 | Four additional configurations × 24 discovery questions. Same protocol, no new questions. | [Additional trials](04-controls-addendum.csv) |
+| <a id="e13"></a>E13 | Reference and extracted final numbers for E12 | [Numeric audit](controls-grades.csv) |
+| <a id="e14"></a>E14 | Integrity of E12–E13, independent of the original checksums | [SHA-256](SHA256SUMS.controls) |
+
+E12 contains only random46, shuffle45, shuffle46 and adaptive1_bf16. All 432 prior measurement rows agreed with the later export. The random46 miss on MATH-500 source 239 returned 22 against a key of 16 without reaching the cap. The three capped generations are already in E10.
 
 ## Keys and definitions
 
