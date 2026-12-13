@@ -9,9 +9,10 @@ from collections import defaultdict
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/whit3rabbit/qwen4-weight-lab"
-REV = "fffe39305930ebba38d9bf5877c284d7272924da"
+REV = "cbbf11c61b2ff1f3a112b24b5c219bec4bd5f3f5"
 SOURCE = f"{REPO}/blob/{REV}"
 FILES = {
+    "18": "04-directions-addendum.csv", "19": "direction-pairs.csv", "20": "SHA256SUMS.directions",
     "00": "00-provenance.json", "01": "01-scan.csv.gz",
     "02": "02-spectra.csv", "03": "02-singular-values.csv.gz",
     "04": "03-precision.csv", "05": "03-pair.csv", "06": "03-layout.json",
@@ -74,6 +75,15 @@ def main():
     assert data.keys().isdisjoint(strengths.keys())
     assert all(g.keys() == data["base"].keys() for g in strengths.values())
     data.update(strengths)
+    directions = dataset("18",24,13)
+    assert data.keys().isdisjoint(directions.keys())
+    assert all(g.keys() == data["base"].keys() for g in directions.values())
+    data.update(directions)
+    tiers = []
+    for n in ("base","selected1","first_2","first_3","adaptive1","after_2"):
+        count = total(data[n])
+        assert all(x["correct"] == "True" for x in data[n].values())
+        tiers.append((n,count,f"{count:,}","gray" if n=="base" else "warm" if n=="first_2" else ""))
     assert total(data["alpha_1.75"]) == 13849
     screened = dataset("07", 20, 13)
     pair = dataset("05", 20, 2)
@@ -81,7 +91,7 @@ def main():
     assert all(x["correct"]=="True" for g in (base,patch) for x in g.values())
     assert (total(base),total(patch)) == (13132,11224)
     assert (total(base,"thinking_tokens"),total(patch,"thinking_tokens")) == (8055,6542)
-    assert sum(len(g) for d in [pair,screened,data] for g in d.values())==900
+    assert sum(len(g) for d in [pair,screened,data] for g in d.values())==1212
     spectrum = rows(FILES["02"])
     assert len(spectrum)==130
     by_family = defaultdict(float)
@@ -147,7 +157,7 @@ def main():
         g=screened[n]
         screenrows.append((n,f"{total(g):,}",f"{1-total(g)/total(screened['base']):.2%}",
                            f"{1-total(g,'thinking_tokens')/total(screened['base'],'thinking_tokens'):.2%}"))
-    values = dict(controls="".join(controls),repo=REPO,source=SOURCE,revision=REV,per_question="".join(groups),
+    values = dict(tiers=bars(tiers,14000,"Generated tokens by retained directions"),controls="".join(controls),repo=REPO,source=SOURCE,revision=REV,per_question="".join(groups),
                   energy=bars(energy,45,"Share of squared change by projection family"),
                   rank_fit=bars(ranking,.35,"Fraction of change reconstructed at each fixed rank"),
                   allocation="".join(tiles),strength=bars(scale,21000,"Total generated tokens per alpha"),
