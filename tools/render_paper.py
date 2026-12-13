@@ -9,13 +9,14 @@ from collections import defaultdict
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/whit3rabbit/qwen4-weight-lab"
-REV = "d12229a7f58610afd957bc26ed7d57c67c9b81d1"
+REV = "ba4dae8f0d40260e19664c7bd23cd2cba615c7af"
 SOURCE = f"{REPO}/blob/{REV}"
 FILES = {
     "00": "00-provenance.json", "01": "01-scan.csv.gz",
     "02": "02-spectra.csv", "03": "02-singular-values.csv.gz",
     "04": "03-precision.csv", "05": "03-pair.csv", "06": "03-layout.json",
     "07": "03-controlled.csv", "08": "grades.csv", "09": "04-plans.json",
+    "12": "04-controls-addendum.csv", "13": "controls-grades.csv", "14": "SHA256SUMS.controls",
     "10": "04-discovery.csv", "11": "SHA256SUMS",
 }
 
@@ -32,8 +33,8 @@ def dataset(eid, expected, variants):
         dest = groups[r["name"]]
         assert k not in dest
         dest[k] = r
-    assert len(groups) == variants and len(groups["base"]) == expected
-    assert all(g.keys() == groups["base"].keys() for g in groups.values())
+    assert len(groups) == variants and len(next(iter(groups.values()))) == expected
+    assert all(g.keys() == next(iter(groups.values())).keys() for g in groups.values())
     return groups
 
 
@@ -64,13 +65,17 @@ def bars(data, maxval, label):
 
 def main():
     data = dataset("10", 24, 18)
+    additions = dataset("12", 24, 4)
+    assert data.keys().isdisjoint(additions.keys())
+    assert all(g.keys() == data["base"].keys() for g in additions.values())
+    data.update(additions)
     screened = dataset("07", 20, 13)
     pair = dataset("05", 20, 2)
     base, patch = data["base"], data["adaptive1"]
     assert all(x["correct"]=="True" for g in (base,patch) for x in g.values())
     assert (total(base),total(patch)) == (13132,11224)
     assert (total(base,"thinking_tokens"),total(patch,"thinking_tokens")) == (8055,6542)
-    assert sum(len(g) for d in [pair,screened,data] for g in d.values())==732
+    assert sum(len(g) for d in [pair,screened,data] for g in d.values())==828
     spectrum = rows(FILES["02"])
     assert len(spectrum)==130
     by_family = defaultdict(float)
@@ -114,6 +119,18 @@ def main():
         success=[k for k in base if g[k]["correct"]=="True"]
         joint=1-sum(int(g[k]["tokens"]) for k in success)/sum(int(base[k]["tokens"]) for k in success)
         summary.append((n,f'{len(success)}/24',f'{total(g):,}',f'{1-total(g)/total(base):.2%}',f'{joint:.2%}'))
+    controls = []
+    for name in ["adaptive1","adaptive1_bf16"] + [f"{f}{i}" for f in ("random","shuffle") for i in range(42,47)]:
+        g = data[name]
+        change = 100*(1-total(g)/total(base))
+        style = "loss" if change<0 else "gain"
+        left = 50 + min(0,change)*2.5
+        mark = "*" if any(r["correct"]!="True" for r in g.values()) else ""
+        controls.append(f'<div class="difference {style}"><span>{name}{mark}</span><div><i style="left:{left:.3f}%;width:{abs(change)*2.5:.3f}%"></i></div><b>{change:+.2f}%</b></div>')
+    assert total(data["adaptive1_bf16"]) == 10887
+    assert total(data["adaptive1_bf16"],"thinking_tokens") == 5727
+    assert sum(total(data[f"random{i}"]) for i in range(42,47)) == 62133
+    assert sum(total(data[f"shuffle{i}"]) for i in range(42,47)) == 61402
     scale=[]
     for name,n in zip(["−1","−0.5","0","0.25","0.5","0.75","1","1.25"],
                       ["alpha_-1","alpha_-0.5","base","alpha_0.25","alpha_0.5","alpha_0.75","adaptive1","alpha_1.25"]):
@@ -124,7 +141,7 @@ def main():
         g=screened[n]
         screenrows.append((n,f"{total(g):,}",f"{1-total(g)/total(screened['base']):.2%}",
                            f"{1-total(g,'thinking_tokens')/total(screened['base'],'thinking_tokens'):.2%}"))
-    values = dict(repo=REPO,source=SOURCE,revision=REV,per_question="".join(groups),
+    values = dict(controls="".join(controls),repo=REPO,source=SOURCE,revision=REV,per_question="".join(groups),
                   energy=bars(energy,45,"Share of squared change by projection family"),
                   rank_fit=bars(ranking,.35,"Fraction of change reconstructed at each fixed rank"),
                   allocation="".join(tiles),strength=bars(scale,21000,"Total generated tokens per alpha"),
