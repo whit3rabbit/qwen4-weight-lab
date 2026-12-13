@@ -1,0 +1,15 @@
+.env
+.env.*
+*.pem
+*.key
+*.safetensors
+*.gguf
+*.npz
+*.pt
+*.bin
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+runs/
+.cache/
+.DS_Store
