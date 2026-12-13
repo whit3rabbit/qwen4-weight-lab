@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Can a small attention edit shorten reasoning? · Qwen4 Weight Lab</title>
-<meta name="description" content="A reproducible study of 130 attention matrices, a 3.39 MiB edit and 828 recorded generations from Qwen4 and Swift-Qwen4.">
+<meta name="description" content="A reproducible study of 130 attention matrices, a 3.39 MiB edit and 900 recorded generations from Qwen4 and Swift-Qwen4.">
 <style>
 :root{--paper:#faf9f5;--ink:#192638;--muted:#536074;--accent:#3746a8;--green:#087466;--orange:#b54720;--line:#d7d9dd;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
@@ -102,7 +102,7 @@ footer{border-top:1px solid var(--line);border-bottom:0;flex-wrap:wrap}
 <div class="kicker">Research note 01 &nbsp; / &nbsp; Updated December 13, 2026</div>
 <h1>Can a small attention edit<br><em>shorten reasoning?</em></h1>
 <p class="dek">We traced the differences between Qwen4 and Swift-Qwen4 to 130 attention matrices, then tested how much of the change we could keep in 3.39 MiB.</p>
-<div class="byline"><b>Qwen4 Weight Lab</b><span>Exploratory study</span><a href="{{repo}}/commit/{{revision}}">Evidence snapshot · ba4dae8</a></div>
+<div class="byline"><b>Qwen4 Weight Lab</b><span>Exploratory study</span><a href="{{repo}}/commit/{{revision}}">Evidence snapshot · fffe393</a></div>
 <div class="lead">
 <div class="leadtop"><span class="label">Generated tokens · 24 math problems</span><b>14.53% fewer tokens</b></div>
 <div class="leadrow"><span>Base</span><div><i style="width:100%"></i></div><b>13,132</b></div>
@@ -185,21 +185,22 @@ footer{border-top:1px solid var(--line);border-bottom:0;flex-wrap:wrap}
 <p>We also rounded the merged adaptive1 weights through BF16 before storing them in FP16. This variant answered 24/24 correctly and used 10,887 tokens, a 17.10% reduction from base. Thinking tokens fell from 8,055 to 5,727, a 28.90% reduction. The test measured how rounding changed generation, not BF16 execution speed. [E12]</p>
 <aside>Rounding saved 337 tokens in aggregate versus adaptive1, yet it shortened only six answers, lengthened 15 and tied three. One MATH-500 problem, source 421, accounted for 369 tokens saved. Removing it reverses the ranking.</aside>
 <p>Failures matter too. Exact attention saved 6.02% on the 23 questions both models solved. Counting its capped response, it cost <strong>15.42% more</strong> than the base overall. The random46 control gave an incorrect answer without reaching the cap. The table shows both denominators. [E13]</p>
-<details><summary>Inspect all 22 completed discovery variants</summary>
+<details><summary>Inspect all 25 completed discovery variants</summary>
 {{results}}
-<p>“All saved” compares totals across all 24 questions. “Joint saved” uses only pairs with two correct answers. The base answered all 24 correctly. Negative values mean more tokens. Each variant reuses the same questions. [E09] [E10] [E12]</p>
+<p>“All saved” compares totals across all 24 questions. “Joint saved” uses only pairs with two correct answers. The base answered all 24 correctly. Negative values mean more tokens. Each variant reuses the same questions. [E09] [E10] [E12] [E15]</p>
 </details>
 </section>
 <section id="strength">
 <div class="kicker">05 / Strength sweep</div>
 <h2>What happened when we reversed the edit?</h2>
-<p>With the same factors and a negative coefficient, α = −1, generation rose from 13,132 to 20,496 tokens. At α = 1.25, it fell to 10,785. Every measured strength answered all 24 questions correctly. The response varied substantially by question. [E10]</p>
+<p>With the same factors and a negative coefficient, α = −1, generation rose from 13,132 to 20,496 tokens. At α = 1.25, it fell to 10,785. Above 1.25, savings varied. At 1.5 the model used 12,124 tokens. At 2 it used 11,499. Both settings answered all 24 questions correctly. [E10] [E15]</p>
 <figure>
 <h3>Generated tokens at each measured strength</h3>
 <p>Scale α at left · total generated tokens at right · shorter is fewer</p>
 {{strength}}
-<figcaption><b>Fig. 6</b> Zero is the base. One is adaptive1. Only measured values appear. The response was not monotonic. [E09] [E10]</figcaption>
+<figcaption><b>Fig. 6</b> Zero is the base. One is adaptive1. The asterisk marks the only scale that hit the generation cap. All 24 attempts count in each bar. [E09] [E10] [E15]</figcaption>
 </figure>
+<aside>At α = 1.75, the model saved 15.31% on the 23 jointly solved questions. Including a 4,096-token failure on MATH-500 problem 142 raised the total to 13,849 tokens, <strong>5.46% more</strong> than the base. On that same question α = 2 used 357 tokens. [E15] [E16]</aside>
 <p>Four problems accounted for 7,718 extra tokens under reversal, more than the net increase of 7,364. The other questions collectively offset part of that increase. At the positive end, just two problems accounted for 873 tokens of the 439-token advantage of 1.25 over 1.</p>
 <p>These observations make the direction of the edit worth testing. They do not establish that a larger coefficient is generally better or that the edit controls a particular reasoning mechanism.</p>
 </section>
@@ -207,7 +208,7 @@ footer{border-top:1px solid var(--line);border-bottom:0;flex-wrap:wrap}
 <div class="kicker">06 / Reading the evidence</div>
 <h2>What the numbers can support</h2>
 <h3>Sample size and uncertainty</h3>
-<p>The 828 generations comprise 40 published-pair trials, 260 screening trials and 528 discovery trials. They cover <strong>64 distinct questions</strong>. The primary discovery comparison has 24 pairs. The 95% interval resamples questions within each suite 4,000 times and recomputes the ratio of token totals. Longer problems have more influence. The interval does not account for selecting among many variants. [E05] [E07] [E10]</p>
+<p>The 900 generations comprise 40 published-pair trials, 260 screening trials and 600 discovery trials. They cover <strong>64 distinct questions</strong>. The primary discovery comparison has 24 pairs. The 95% interval resamples questions within each suite 4,000 times and recomputes the ratio of token totals. Longer problems have more influence. The interval does not account for selecting among many variants. [E05] [E07] [E10] [E12] [E15]</p>
 <h3>Selection and generalization</h3>
 <p>We used the screening set to choose adaptive1. We then used the discovery questions repeatedly to investigate alternatives. A separate holdout was reserved. This snapshot contains no holdout result, no coding evaluation and no evidence that accuracy is preserved across broader tasks.</p>
 <h3>What was actually deployed</h3>
@@ -221,13 +222,13 @@ footer{border-top:1px solid var(--line);border-bottom:0;flex-wrap:wrap}
 <section id="reproduce">
 <div class="kicker">Data and code</div>
 <h2>Reproduce the measurements</h2>
-<p>The repository includes numeric grades, per-question token counts, the factor allocation and source revisions. The offline verifier uses Python 3.10 or newer. It checks the archived measurements without downloading model weights. [E08] [E11] [E13] [E14]</p>
+<p>The repository includes numeric grades, per-question token counts, the factor allocation and source revisions. The offline verifier uses Python 3.10 or newer. It checks the archived measurements without downloading model weights. [E08] [E11] [E13] [E14] [E16] [E17]</p>
 <pre>git clone https://github.com/whit3rabbit/qwen4-weight-lab.git
 cd qwen4-weight-lab
 git checkout {{revision}}
 python tools/verify.py</pre>
 <ul class="source-list">
-<li><a href="{{source}}/evidence/README.md">Evidence index E00–E14</a> · measurement definitions, files and checksums</li>
+<li><a href="{{source}}/evidence/README.md">Evidence index E00–E17</a> · measurement definitions, files and checksums</li>
 <li><a href="{{source}}/REPRODUCE.md">Reproduction guide and six Colab notebooks</a> · full experiment protocol</li>
 <li><a href="{{source}}/docs/04-discovery.md">Discovery analysis</a> · controls, uncertainty and individual outliers</li>
 <li><a href="{{repo}}/blob/main/STATUS.md">Current research status</a> · updated separately from this paper</li>

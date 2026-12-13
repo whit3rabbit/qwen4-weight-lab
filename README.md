@@ -27,6 +27,8 @@ python tools/verify.py
 
 Python 3.10+ is sufficient. The verifier recomputes the allocation, numeric grades and paired comparisons across 900 recorded generations. To run inference, follow the [six Colab notebooks](REPRODUCE.md#rerun-the-models). The shortest path to Stage 4 is 02 → 03a → 04.
 
+[Build Adaptive1 in Colab](https://colab.research.google.com/github/whit3rabbit/qwen4-weight-lab/blob/main/notebooks/05_build_adaptive1.ipynb) · [Release instructions](REPRODUCE.md#build-adaptive1). The BF16 checkpoint and optional GGUF and MLX exports await independent evaluation.
+
 ## How Swift and this lab change Qwen4
 
 **Swift learns through post-training.** [UkisAI](https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B#training-approach) uses on-policy distillation to train on Qwen4’s own generations. It penalizes token choices associated with overthinking without directly rewarding shorter answers.
