@@ -1,6 +1,6 @@
 # Evidence index
 
-The first 432 discovery trials remain in E10. E12 adds 96 new trials on those same questions. E15 adds the final 72 strength trials. E18 adds 312 direction trials. E21 adds 120 trials. Combine E10, E12, E15, E18 and E21 once for 1,032 discovery trials. Each ID names immutable measurements for a specific comparison. Follow the links in the last column to inspect the data. The verifier reads the same files. New runs belong in a new snapshot with new IDs.
+The first 432 discovery trials remain in E10. E12 adds 96 new trials on those same questions. E15 adds the final 72 strength trials. E18 adds 312 direction trials. E21 adds 120 trials. Combine E10, E12, E15, E18, E21 and E24 once for 1,392 discovery trials. Each ID names immutable measurements for a specific comparison. Follow the links in the last column to inspect the data. The verifier reads the same files. New runs belong in a new snapshot with new IDs.
 
 | ID | Scope | Files |
 |---|---|---|
@@ -51,7 +51,15 @@ E12 contains only random46, shuffle45, shuffle46 and adaptive1_bf16. All 432 pri
 | <a id="e22"></a>E22 | Final numeric grades and notebook bootstrap estimates against base and adaptive1 | [Grades](first2-grades.csv) · [Pairs](first2-pairs.csv) |
 | <a id="e23"></a>E23 | Follow-up file integrity | [SHA-256](SHA256SUMS.first2) |
 
-The 912 previous rows matched the 1,032-row export on grades, tokens and plan hashes. No additional independent problems were introduced. Model exports are separate artifacts and do not add evidence of model performance.
+### Extended strengths and matched controls
+
+| ID | Contents | File |
+|---|---|---|
+| <a id="e24"></a>E24 | 360 trials, five strength settings and ten matched controls | [Trials](04-extended.csv) · [15 plans](extended-plans.json) |
+| <a id="e25"></a>E25 | Numeric answers including both caps | [Grades](extended-grades.csv) |
+| <a id="e26"></a>E26 | Extended file integrity | [SHA-256](SHA256SUMS.extended) |
+
+The 1,032 previous rows matched the 1,392-row export on grades, tokens and plan hashes. No additional independent problems were introduced. Model exports are separate artifacts and do not add evidence of model performance.
 
 ## Keys and definitions
 

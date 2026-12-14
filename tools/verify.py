@@ -106,6 +106,9 @@ def trials(name, count, variants, reference):
         inputs += rows("04-strength-addendum.csv")
         grades += rows("strength-grades.csv")
         plans.update(obj("first2-plans.json"))
+        plans.update(obj("extended-plans.json"))
+        inputs += rows("04-extended.csv")
+        grades += rows("extended-grades.csv")
         inputs += rows("04-first2-addendum.csv")
         grades += rows("first2-grades.csv")
         inputs += rows("04-directions-addendum.csv")
@@ -152,7 +155,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--reference",default="base",help="Stage 4 comparison variant")
     args = parser.parse_args()
-    for line in ((E/"SHA256SUMS").read_text()+"\n"+(E/"SHA256SUMS.controls").read_text()+"\n"+(E/"SHA256SUMS.strength").read_text()+"\n"+(E/"SHA256SUMS.directions").read_text()+"\n"+(E/"SHA256SUMS.first2").read_text()).splitlines():
+    for line in ((E/"SHA256SUMS").read_text()+"\n"+(E/"SHA256SUMS.controls").read_text()+"\n"+(E/"SHA256SUMS.strength").read_text()+"\n"+(E/"SHA256SUMS.directions").read_text()+"\n"+(E/"SHA256SUMS.first2").read_text()+"\n"+(E/"SHA256SUMS.extended").read_text()).splitlines():
         if not line.strip():
             continue
         digest, name = line.split("  ",1)
@@ -160,7 +163,7 @@ def main():
     spectra(scan())
     pair = trials("03-pair.csv",20,2,"base")
     control = trials("03-controlled.csv",20,13,"base")
-    discovery = trials("04-discovery.csv",24,43,args.reference)
+    discovery = trials("04-discovery.csv",24,58,args.reference)
     check(not (set(pair["base"]) & set(control["base"])), "stage 3 overlap")
     check(not ((set(pair["base"]) | set(control["base"])) & set(discovery["base"])), "stage 4 overlap")
     for p in (ROOT/"notebooks").glob("*.ipynb"):
@@ -187,7 +190,7 @@ def main():
     candidate = discovery["first_2"]
     ranks = obj("04-plans.json")
     check(ranks["first_2"]["ranks"] == [min(r,2) for r in ranks["adaptive1"]["ranks"]], "rank ceiling")
-    check(sum(flag(x["cap"]) for g in discovery.values() for x in g.values()) == 7, "caps")
+    check(sum(flag(x["cap"]) for g in discovery.values() for x in g.values()) == 9, "caps")
     for row in rows("direction-pairs.csv") + rows("first2-pairs.csv"):
         candidate = discovery[row["variant"]]
         ref = discovery[row["reference"]]
@@ -201,7 +204,12 @@ def main():
     diffs = {k:int(high[k]["tokens"])-int(one[k]["tokens"]) for k in one}
     check(sum(diffs.values())==106 and diffs["math500",239]==422, "scale comparison")
     check(sum(d<0 for d in diffs.values())==13 and sum(d>0 for d in diffs.values())==7, "scale wins")
-    print("\nVerified 1332 measurements. Raw response extraction and live CUDA inference are outside this check.")
+    for family in ("random","shuffle"):
+        totals = [sum(int(r["tokens"]) for r in discovery[f"first_2_{family}{i}"].values()) for i in range(42,47)]
+        actual = sum(int(r["tokens"]) for r in one.values())
+        check(actual < min(totals), "control comparison changed")
+        print(f"E24 {family} mean {sum(totals)/5:,.1f}, first_2 savings {1-actual*5/sum(totals):.2%}")
+    print("\nVerified 1692 measurements. Raw response extraction and live CUDA inference are outside this check.")
 
 
 if __name__=="__main__":

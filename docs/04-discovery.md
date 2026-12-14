@@ -107,3 +107,23 @@ All six edits solved the same 24 discovery problems without caps. Savings use al
 Against α = 1, α = 1.5 shortened 13 answers, lengthened seven and tied four. It used 87 fewer tokens on GSM8K and 193 more on MATH-500. Problem 239 alone added 422 tokens. Omitting it flips a 106-token deficit into a 316-token advantage. Retain all problems for the primary comparison.
 
 BF16 rounding added 1,401 tokens versus first_2 at α = 1. The 15.06% saving versus base was below adaptive1_bf16’s 17.10% ([E12](../evidence/README.md#e12)). Both simulate rounding on Q3. A full BF16 export needs its own evaluation.
+
+## Matched controls and higher strengths
+
+[E18 first_2](../evidence/README.md#e18) · [E21 rounding](../evidence/README.md#e21) · [E24 trials and plans](../evidence/README.md#e24) · [E25 grades](../evidence/README.md#e25)
+
+Each row uses the same 24 problems and includes failures. The base spent 13,132 tokens. Negative savings mean higher cost.
+
+| Edit | Correct | Total tokens | Saved vs base |
+|---|---:|---:|---:|
+| first_2 α = 1 | 24 | 9,753 | 25.73% |
+| α = 1.75 | 24 | 13,867 | −5.60% |
+| α = 2 | 24 | 11,140 | 15.17% |
+| BF16 α = 1 | 24 | 11,154 | 15.06% |
+| BF16 α = 1.25 | 24 | 11,468 | 12.67% |
+| BF16 α = 1.5 | 23 | 14,154 | −7.78% |
+| BF16 α = 1.75 | 24 | 11,884 | 9.50% |
+
+BF16 α = 1.5 saved 12.66% on 23 joint successes but capped on MATH-500 #142. Shuffle 43 saved 15.55% on 23 joint successes but capped on #421, raising its total to 14,036 (6.88% more than base). Each cap cost 4,096 tokens.
+
+Across seeds 42–46, permuting factor coordinates preserved ranks and singular values. These five edits averaged 13,757.8 tokens. Shuffling ranks among equal shapes retained the storage budget while using the destination matrices’ directions. Those five averaged 12,145.2 tokens. The original first_2 used 29.11% and 19.70% fewer tokens respectively than these means. It beat every control on total cost. The shared 24 problems and selection across 58 variants limit generalization. We recommend confirming first_2 at α = 1 on reserved questions.
