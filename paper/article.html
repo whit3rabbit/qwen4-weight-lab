@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Can a small attention edit shorten reasoning? · Qwen4 Weight Lab</title>
-<meta name="description" content="A reproducible study of 130 attention matrices, a 3.39 MiB edit and 1,212 recorded generations from Qwen4 and Swift-Qwen4.">
+<meta name="description" content="A reproducible study of 130 attention matrices, a 3.39 MiB edit and 1,332 recorded generations from Qwen4 and Swift-Qwen4.">
 <style>
 :root{--paper:#faf9f5;--ink:#192638;--muted:#536074;--accent:#3746a8;--green:#087466;--orange:#b54720;--line:#d7d9dd;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
@@ -185,9 +185,9 @@ footer{border-top:1px solid var(--line);border-bottom:0;flex-wrap:wrap}
 <p>We also rounded the merged adaptive1 weights through BF16 before storing them in FP16. This variant answered 24/24 correctly and used 10,887 tokens, a 17.10% reduction from base. Thinking tokens fell from 8,055 to 5,727, a 28.90% reduction. The test measured how rounding changed generation, not BF16 execution speed. [E12]</p>
 <aside>Rounding saved 337 tokens in aggregate versus adaptive1, yet it shortened only six answers, lengthened 15 and tied three. One MATH-500 problem, source 421, accounted for 369 tokens saved. Removing it reverses the ranking.</aside>
 <p>Failures matter too. Exact attention saved 6.02% on the 23 questions both models solved. Counting its capped response, it cost <strong>15.42% more</strong> than the base overall. The random46 control gave an incorrect answer without reaching the cap. The table shows both denominators. [E13]</p>
-<details><summary>Inspect all 38 completed discovery variants</summary>
+<details><summary>Inspect all 43 completed discovery variants</summary>
 {{results}}
-<p>“All saved” compares totals across all 24 questions. “Joint saved” uses only pairs with two correct answers. The base answered all 24 correctly. Negative values mean more tokens. Each variant reuses the same questions. [E09] [E10] [E12] [E15] [E18]</p>
+<p>“All saved” compares totals across all 24 questions. “Joint saved” uses only pairs with two correct answers. The base answered all 24 correctly. Negative values mean more tokens. Each variant reuses the same questions. [E09] [E10] [E12] [E15] [E18] [E21]</p>
 </details>
 </section>
 <section id="strength">
@@ -206,20 +206,26 @@ footer{border-top:1px solid var(--line);border-bottom:0;flex-wrap:wrap}
 </section>
 <section id="directions">
 <h2>What happens if we keep at most two directions per matrix?</h2>
-<p>We kept the same 71 attention matrices and dropped 12 directions from adaptive1. The resulting edit, <code>first_2</code>, uses 107 components and 3.03 MiB of factors. It had the lowest token total among 38 variants on the same 24 questions. [E09] [E18]</p>
+<p>We kept the same 71 attention matrices and dropped 12 directions from adaptive1. The resulting edit, <code>first_2</code>, uses 107 components and 3.03 MiB of factors. It had the lowest token total among 43 variants on the same 24 questions. [E09] [E18]</p>
 <figure>
 {{tiers}}
 <figcaption><b>Fig. 7</b> Total generated tokens across 24 questions. All six variants solved every question. The first three truncations keep up to one, two or three directions per active matrix. The last bar keeps only directions beyond the second. [E10] [E18]</figcaption>
 </figure>
 <p>Compared with base, <code>first_2</code> used 9,753 instead of 13,132 tokens, a <strong>25.73% reduction</strong> (95% paired bootstrap interval 11.56%–36.44%). Thinking tokens fell 35.29%. Leaving out any single question kept total savings at or above 20.32%. [E19]</p>
 <aside>Compared directly with adaptive1, the edit saved 13.11% (95% interval 2.47%–21.29%). Eight answers were shorter, four longer and 12 tied. On MATH-500 the count fell from 9,175 to 7,699. On GSM8K it rose from 2,049 to 2,054. [E10] [E18] [E19]</aside>
-<p>Seven of 912 discovery trials reached the cap. Among the new variants, <code>top_8</code> saved 12.01% on joint successes but spent 8.35% more than base across all attempts. We selected the two-direction ceiling after comparing variants. Its performance on unseen questions and after BF16 rounding remains open. [E18]</p>
+<p>Seven of 1,032 discovery trials reached the cap. Among the direction variants, <code>top_8</code> saved 12.01% on joint successes but spent 8.35% more than base across all attempts. We selected the two-direction ceiling after comparing variants. Its performance on unseen questions remains open. [E18] [E21]</p>
+<h3>Two strengths finish 106 tokens apart</h3>
+<p>We kept the 107 directions fixed. All five new settings solved all 24 questions. At α = 1 the edit used 9,753 tokens. At α = 1.5 it used 9,859, saving 24.92% versus base (95% interval 16.01%–31.69%). [E18] [E21] [E22]</p>
+<figure>{{followup}}
+<figcaption><b>Fig. 8</b> Generated tokens across the same 24 problems. Numeric labels give α. The final bar repeats α = 1 with BF16 rounding before FP16 storage. Base used 13,132 tokens. [E10] [E18] [E21]</figcaption></figure>
+<aside>At α = 1.5, 13 answers were shorter than at α = 1, seven longer and four tied. MATH-500 problem 239 added 422 tokens. Removing that single problem reverses the ranking. We retained it in the totals. [E18] [E21]</aside>
+<p>BF16 rounding raised the count to 11,154 tokens, leaving 15.06% savings versus base (95% interval −1.60% to 24.21%). These trials used the same Q3 backbone. The performance of a full BF16 checkpoint remains unknown. [E21] [E22]</p>
 </section>
 <section id="limits">
 <div class="kicker">06 / Reading the evidence</div>
 <h2>What the numbers can support</h2>
 <h3>Sample size and uncertainty</h3>
-<p>The 1,212 generations comprise 40 published-pair trials, 260 screening trials and 912 discovery trials. They cover <strong>64 distinct questions</strong>. The primary discovery comparison has 24 pairs. The 95% interval resamples questions within each suite 4,000 times and recomputes the ratio of token totals. Longer problems have more influence. The interval does not account for selecting among many variants. [E05] [E07] [E10] [E12] [E15] [E18]</p>
+<p>The 1,332 generations comprise 40 published-pair trials, 260 screening trials and 1,032 discovery trials. They cover <strong>64 distinct questions</strong>. The primary discovery comparison has 24 pairs. The 95% interval resamples questions within each suite 4,000 times and recomputes the ratio of token totals. Longer problems have more influence. The interval does not account for selecting among many variants. [E05] [E07] [E10] [E12] [E15] [E18] [E21]</p>
 <h3>Selection and generalization</h3>
 <p>We used the screening set to choose adaptive1. We then used the discovery questions repeatedly to investigate alternatives. A separate holdout was reserved. This snapshot contains no holdout result, no coding evaluation and no evidence that accuracy is preserved across broader tasks.</p>
 <h3>What was actually deployed</h3>
@@ -233,13 +239,13 @@ footer{border-top:1px solid var(--line);border-bottom:0;flex-wrap:wrap}
 <section id="reproduce">
 <div class="kicker">Data and code</div>
 <h2>Reproduce the measurements</h2>
-<p>The repository includes numeric grades, per-question token counts, the factor allocation and source revisions. The offline verifier uses Python 3.10 or newer. It checks the archived measurements without downloading model weights. [E08] [E11] [E13] [E14] [E16] [E17] [E20]</p>
+<p>The repository includes numeric grades, per-question token counts, the factor allocation and source revisions. The offline verifier uses Python 3.10 or newer. It checks the archived measurements without downloading model weights. [E08] [E11] [E13] [E14] [E16] [E17] [E20] [E23]</p>
 <pre>git clone https://github.com/whit3rabbit/qwen4-weight-lab.git
 cd qwen4-weight-lab
 git checkout {{revision}}
 python tools/verify.py</pre>
 <ul class="source-list">
-<li><a href="{{source}}/evidence/README.md">Evidence index E00–E20</a> · measurement definitions, files and checksums</li>
+<li><a href="{{source}}/evidence/README.md">Evidence index E00–E23</a> · measurement definitions, files and checksums</li>
 <li><a href="{{source}}/REPRODUCE.md">Reproduction guide and six Colab notebooks</a> · full experiment protocol</li>
 <li><a href="{{source}}/docs/04-discovery.md">Discovery analysis</a> · controls, uncertainty and individual outliers</li>
 <li><a href="{{repo}}/blob/main/STATUS.md">Current research status</a> · updated separately from this paper</li>
