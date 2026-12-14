@@ -1,6 +1,6 @@
 # Evidence index
 
-The first 432 discovery trials remain in E10. E12 adds 96 new trials on those same questions. E15 adds the final 72 strength trials. E18 adds 312 direction trials. Combine E10, E12, E15 and E18 once for 912 discovery trials. Each ID names immutable measurements for a specific comparison. Follow the links in the last column to inspect the data. The verifier reads the same files. New runs belong in a new snapshot with new IDs.
+The first 432 discovery trials remain in E10. E12 adds 96 new trials on those same questions. E15 adds the final 72 strength trials. E18 adds 312 direction trials. E21 adds 120 trials. Combine E10, E12, E15, E18 and E21 once for 1,032 discovery trials. Each ID names immutable measurements for a specific comparison. Follow the links in the last column to inspect the data. The verifier reads the same files. New runs belong in a new snapshot with new IDs.
 
 | ID | Scope | Files |
 |---|---|---|
@@ -43,7 +43,15 @@ E12 contains only random46, shuffle45, shuffle46 and adaptive1_bf16. All 432 pri
 | <a id="e19"></a>E19 | Numeric grades and first_2 comparisons against base and adaptive1, including notebook bootstrap intervals | [Grades](directions-grades.csv) · [Pairs](direction-pairs.csv) |
 | <a id="e20"></a>E20 | Direction files | [SHA-256](SHA256SUMS.directions) |
 
-The 600 previous rows matched the 912-row export on grades, tokens and plan hashes. No additional independent problems were introduced. Model exports are separate artifacts and do not add evidence of model performance.
+### Two-direction follow-up
+
+| ID | Contents | File |
+|---|---|---|
+| <a id="e21"></a>E21 | Four strengths and one rounding test on the same 24 questions | [Trials](04-first2-addendum.csv) · [Five additional plans](first2-plans.json) |
+| <a id="e22"></a>E22 | Final numeric grades and notebook bootstrap estimates against base and adaptive1 | [Grades](first2-grades.csv) · [Pairs](first2-pairs.csv) |
+| <a id="e23"></a>E23 | Follow-up file integrity | [SHA-256](SHA256SUMS.first2) |
+
+The 912 previous rows matched the 1,032-row export on grades, tokens and plan hashes. No additional independent problems were introduced. Model exports are separate artifacts and do not add evidence of model performance.
 
 ## Keys and definitions
 

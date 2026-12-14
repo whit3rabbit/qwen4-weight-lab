@@ -31,8 +31,10 @@ The recorded GPU was a Tesla T4. Select T4 or L4 for generation. Allow 75 GiB of
 - 02 writes `MyDrive/Swift_Qwen4_Stage2/448ba4cc6ea4`. The defaults create all_r16/manifest.json and 130 files containing the Swift matrix plus FP32 factors. The name all_r16 refers to the additional compact export. The per-matrix files retain 128 components.
 - 03a writes `MyDrive/Swift_Qwen4_Stage3/448ba4cc6ea4/base_c93e56b887`. Changing the first-stage order, enabling a pilot extraction or skipping precision breaks later prerequisites.
 - 03c and 04 check the local key order, source norms and locally generated checksums. Randomized SVD can yield different bytes and slightly different models. The published allocation and archived spectrum are frozen for Stage 4. New factors are applied in that order. Substituting a different model requires a new scan and protocol.
-- 04 writes `MyDrive/Swift_Qwen4_Stage4_public`. Keep PHASE set to DISCOVERY. To reproduce exactly the recorded **set of variants**, run core, controls, strength and directions in turn. Rerun until remaining is zero. Existing local checkpoints are reused. Combine E10, E12, E15 and E18 for comparisons against all 38 completed variants.
+- 04 writes `MyDrive/Swift_Qwen4_Stage4_public`. Keep PHASE set to DISCOVERY. To reproduce exactly the recorded **set of variants**, run core, controls, strength and directions in turn. Rerun until remaining is zero. Existing local checkpoints are reused. Combine E10, E12, E15, E18 and E21 for comparisons against all 43 completed variants.
 - The recorded decoding protocol is greedy with a 4,096-token cap, context 6,144, xhigh requested, and Qwen4 compatibility template. The archive pins models, dataset snapshots, and backend commit. Colab, Python packages, drivers and hardware can change. We do not promise bitwise reproduction or matched timing.
+
+For just the follow-up, choose `SWEEP=custom` and `PHASE=DISCOVERY`. Enter `first_2,first_2_bf16,first_2_alpha_0.75,first_2_alpha_1.125,first_2_alpha_1.25,first_2_alpha_1.5` in CUSTOM. The notebook includes base, adaptive1 and exact automatically. With the original 38 variants cached this adds 120 generations. Run `python tools/verify.py --reference first_2` for the archived comparison.
 
 ## Metrics
 

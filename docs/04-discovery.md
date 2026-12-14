@@ -87,4 +87,23 @@ Against adaptive1, first_2 shortened eight answers, lengthened four and tied 12.
 
 Keeping up to three directions used 11,558 tokens. Keeping only the directions beyond two used 13,219. These outcomes do not show that later directions are harmful in general. Three new variants capped once each. Including failures, after_3, top_8 and remove_64 used 9.53%, 8.35% and 27.58% more tokens than base respectively. Seven of 912 discovery trials reached the cap.
 
-Recheck the direct comparison with `python tools/verify.py --reference adaptive1`. Keep the Stage 05 build unchanged until testing BF16 rounding and a frozen challenger on unseen questions.
+Recheck the direct comparison with `python tools/verify.py --reference adaptive1`.
+
+## Strength and rounding with two directions
+
+[E18 original](../evidence/README.md#e18) · [E21 follow-up](../evidence/README.md#e21) · [E22 paired estimates](../evidence/README.md#e22)
+
+All six edits solved the same 24 discovery problems without caps. Savings use all 13,132 base tokens. The intervals resample questions within suites and do not adjust for variant selection.
+
+| first_2 setting | Tokens | Saved vs base | 95% interval | Thinking saved |
+|---|---:|---:|---:|---:|
+| α = 0.75 | 11,028 | 16.02% | −0.75% to 30.57% | 22.51% |
+| α = 1 | 9,753 | 25.73% | 11.56% to 36.44% | 35.29% |
+| α = 1.125 | 11,851 | 9.75% | −2.96% to 22.21% | 12.55% |
+| α = 1.25 | 10,780 | 17.91% | 3.37% to 29.01% | 25.69% |
+| α = 1.5 | 9,859 | 24.92% | 16.01% to 31.69% | 34.00% |
+| α = 1 with BF16 rounding | 11,154 | 15.06% | −1.60% to 24.21% | 23.20% |
+
+Against α = 1, α = 1.5 shortened 13 answers, lengthened seven and tied four. It used 87 fewer tokens on GSM8K and 193 more on MATH-500. Problem 239 alone added 422 tokens. Omitting it flips a 106-token deficit into a 316-token advantage. Retain all problems for the primary comparison.
+
+BF16 rounding added 1,401 tokens versus first_2 at α = 1. The 15.06% saving versus base was below adaptive1_bf16’s 17.10% ([E12](../evidence/README.md#e12)). Both simulate rounding on Q3. A full BF16 export needs its own evaluation.
