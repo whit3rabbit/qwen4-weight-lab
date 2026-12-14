@@ -9,9 +9,10 @@ from collections import defaultdict
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/whit3rabbit/qwen4-weight-lab"
-REV = "8cdced1c2ad9b42382fca49b4ec7b65686bc43bd"
+REV = "3c5bf5a76bf116450a4bf523423d1d004da3c169"
 SOURCE = f"{REPO}/blob/{REV}"
 FILES = {
+    "24": "04-extended.csv", "25": "extended-grades.csv", "26": "SHA256SUMS.extended",
     "21": "04-first2-addendum.csv", "22": "first2-pairs.csv", "23": "SHA256SUMS.first2",
     "18": "04-directions-addendum.csv", "19": "direction-pairs.csv", "20": "SHA256SUMS.directions",
     "00": "00-provenance.json", "01": "01-scan.csv.gz",
@@ -84,6 +85,17 @@ def main():
     assert data.keys().isdisjoint(followup.keys())
     assert all(g.keys() == data["base"].keys() for g in followup.values())
     data.update(followup)
+    extended = dataset("24",24,15)
+    assert data.keys().isdisjoint(extended.keys())
+    assert all(g.keys() == data["base"].keys() for g in extended.values())
+    data.update(extended)
+    matched = []
+    for n in ["base","first_2"] + [f"first_2_{f}{i}" for f in ("random","shuffle") for i in range(42,47)]:
+        v = total(data[n])
+        label = n.removeprefix("first_2_")
+        if any(r["cap"]=="True" for r in data[n].values()):
+            label += "*"
+        matched.append((label,v,f"{v:,}","warm" if n=="first_2" else "gray" if n=="base" else ""))
     two = []
     for label in ["0.75","1","1.125","1.25","1.5","BF16"]:
         name = "first_2" if label=="1" else "first_2_bf16" if label=="BF16" else "first_2_alpha_"+label
@@ -103,7 +115,7 @@ def main():
     assert all(x["correct"]=="True" for g in (base,patch) for x in g.values())
     assert (total(base),total(patch)) == (13132,11224)
     assert (total(base,"thinking_tokens"),total(patch,"thinking_tokens")) == (8055,6542)
-    assert sum(len(g) for d in [pair,screened,data] for g in d.values())==1332
+    assert sum(len(g) for d in [pair,screened,data] for g in d.values())==1692
     spectrum = rows(FILES["02"])
     assert len(spectrum)==130
     by_family = defaultdict(float)
@@ -169,7 +181,7 @@ def main():
         g=screened[n]
         screenrows.append((n,f"{total(g):,}",f"{1-total(g)/total(screened['base']):.2%}",
                            f"{1-total(g,'thinking_tokens')/total(screened['base'],'thinking_tokens'):.2%}"))
-    values = dict(followup=bars(two,14000,"Tokens by first_2 strength and rounding"),tiers=bars(tiers,14000,"Generated tokens by retained directions"),controls="".join(controls),repo=REPO,source=SOURCE,revision=REV,per_question="".join(groups),
+    values = dict(matched=bars(matched,16000,"Matched control token totals"),followup=bars(two,14000,"Tokens by first_2 strength and rounding"),tiers=bars(tiers,14000,"Generated tokens by retained directions"),controls="".join(controls),repo=REPO,source=SOURCE,revision=REV,per_question="".join(groups),
                   energy=bars(energy,45,"Share of squared change by projection family"),
                   rank_fit=bars(ranking,.35,"Fraction of change reconstructed at each fixed rank"),
                   allocation="".join(tiles),strength=bars(scale,21000,"Total generated tokens per alpha"),
