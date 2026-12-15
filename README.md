@@ -1,5 +1,21 @@
 # SwiftCut · Qwen4 Weight Lab
 
+## Models and LoRA adapters
+
+| Format | Hugging Face repository | Status |
+|---|---|---|
+| Standalone · BF16 with FP16 edits | [SwiftCut-Qwen4-35B-A3B](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B) | Build available in Colab |
+| GGUF · Q3_K_XL with FP16 attention | [SwiftCut-Qwen4-35B-A3B-GGUF](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-GGUF) | Build available in Colab |
+| MLX · 4-bit | [SwiftCut-Qwen4-35B-A3B-MLX-4bit](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-MLX-4bit) | Experimental build in Colab |
+| LoRA · FP32 | [SwiftCut-Qwen4-35B-A3B-LoRA](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-LoRA) | Planned |
+| LoRA · FP16 | [SwiftCut-Qwen4-35B-A3B-LoRA-FP16](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-LoRA-FP16) | Planned |
+
+These are the intended release links. Public downloads are unconfirmed. Private repositories require access.
+
+[Build the models in Colab](https://colab.research.google.com/github/whit3rabbit/qwen4-weight-lab/blob/main/notebooks/05_build_adaptive1.ipynb) · [Build instructions](REPRODUCE.md#build-swiftcut) · [Qwen4 base model](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+
+## What SwiftCut changes
+
 **SwiftCut is not a pruned model.** The “cut” applies to the weight delta, the difference between Swift-Qwen4 and Qwen4. We keep 107 directions from that difference and apply them to 71 attention matrices. The edit preserves Qwen4’s architecture and parameter count. The 3.03 MiB figure measures the FP32 factors alone. The experiment logs call this edit `first_2`.
 
 On **48 held-out math problems**, SwiftCut used **18.53% fewer tokens** than base (22,717 vs 27,884). Both scored 48/48. The primary edit, `adaptive1`, scored 47/48 and saved 13.34% including one capped answer. [Holdout results and evidence](docs/04-holdout.md)
@@ -51,7 +67,7 @@ python tools/verify.py
 
 Python 3.10+ is sufficient. The verifier recomputes the allocation, numeric grades and paired comparisons across 1,884 recorded generations. To run inference, follow the [six Colab notebooks](REPRODUCE.md#rerun-the-models). The shortest path to Stage 4 is 02 → 03a → 04.
 
-[Build SwiftCut in Colab](https://colab.research.google.com/github/whit3rabbit/qwen4-weight-lab/blob/main/notebooks/05_build_adaptive1.ipynb) · [Release instructions](REPRODUCE.md#build-swiftcut). Stage 5 v0.2 writes 71 edited projections in FP16. The mixed checkpoint, GGUF and MLX exports need separate evaluation.
+Stage 5 v0.2 writes 71 edited projections in FP16. The mixed checkpoint, GGUF and MLX exports need separate evaluation.
 
 ## How Swift and this lab change Qwen4
 
