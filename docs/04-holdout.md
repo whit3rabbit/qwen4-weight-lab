@@ -18,3 +18,15 @@ Each comparison uses base as reference. Joint savings use only questions both so
 On MATH-500 #9, adaptive1 reached the 4,096-token cap. Base used 3,226 tokens and first_2 used 2,489. That 1,607-token difference exceeded the overall advantage of 1,447 tokens over adaptive1. On the other 47 questions first_2 used 160 more tokens, a saving of −0.80% (95% interval −3.94% to 1.47%). The evidence supports savings versus base. It leaves the efficiency ranking on shared successes unresolved.
 
 The 25.73% discovery estimate came from selecting among 58 variants. Keep it separate from confirmation. Matching base on 48 math questions does not establish equivalent accuracy across tasks or deployment formats.
+
+## Where the tokens were saved
+
+[E27](../evidence/README.md#e27) records total generated tokens and the position of the first closing `</think>` marker. All 48 pairs have a boundary. The remainder includes the marker and formatting, so it is not a pure answer-length metric.
+
+| Math suite | Thinking, base → first_2 | Remainder, base → first_2 | Total saved |
+|---|---:|---:|---:|
+| GSM8K | 2,647 → 2,091 | 2,673 → 2,661 | 568 |
+| MATH-500 | 13,811 → 10,077 | 8,753 → 7,888 | 4,599 |
+| Combined | 16,458 → 12,168 | 11,426 → 10,549 | 5,167 |
+
+The 18.53% reduction applies to output tokens on these math questions. We did not measure transfer to non-math tasks. Neither internal reasoning effort nor end-to-end speed can be inferred from these counts alone.

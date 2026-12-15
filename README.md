@@ -1,8 +1,18 @@
 # Qwen4 Weight Lab
 
-**How much of a model's shorter reasoning can we recover from a few attention directions?**
+**Can a small attention edit shorten responses to math problems?**
 
 On **48 held-out math problems**, the 3.03 MiB `first_2` edit used **18.53% fewer tokens** than base (22,717 vs 27,884). Both scored 48/48. The primary edit, `adaptive1`, scored 47/48 and saved 13.34% including one capped answer. [Holdout results and evidence](docs/04-holdout.md)
+
+**Math only.** These results cover a fixed Q3 backbone. We have no measurements for coding, planning, writing or other non-math tasks.
+
+| Holdout | Generated tokens, base → first_2 | Total saved | Thinking segment saved |
+|---|---:|---:|---:|
+| GSM8K (24) | 5,320 → 4,752 | 10.68% | 21.00% |
+| MATH-500 (24 selected) | 22,564 → 17,965 | 20.38% | 27.04% |
+| Combined (48) | 27,884 → 22,717 | 18.53% | 26.07% |
+
+The thinking segment counts generated tokens before the closing `</think>` marker. It accounted for 4,290 of the 5,167 tokens saved. [Segment breakdown](docs/04-holdout.md#where-the-tokens-were-saved)
 
 On 24 discovery problems, **`first_2` generated 25.73% fewer tokens** than the Qwen4-35B-A3B base (9,753 vs 13,132). Both answered all 24 correctly. We tested 58 variants on these same questions using a fixed Q3 backbone. `first_2` had the lowest token total. It used fewer tokens than all ten [matched controls](docs/04-discovery.md#matched-controls-and-higher-strengths).
 
@@ -41,7 +51,7 @@ python tools/verify.py
 
 Python 3.10+ is sufficient. The verifier recomputes the allocation, numeric grades and paired comparisons across 1,884 recorded generations. To run inference, follow the [six Colab notebooks](REPRODUCE.md#rerun-the-models). The shortest path to Stage 4 is 02 → 03a → 04.
 
-[Build Adaptive1 in Colab](https://colab.research.google.com/github/whit3rabbit/qwen4-weight-lab/blob/main/notebooks/05_build_adaptive1.ipynb) · [Release instructions](REPRODUCE.md#build-adaptive1). Stage 5 still builds `adaptive1`. The BF16, GGUF and MLX exports need separate evaluation.
+[Build first_2 in Colab](https://colab.research.google.com/github/whit3rabbit/qwen4-weight-lab/blob/main/notebooks/05_build_adaptive1.ipynb) · [Release instructions](REPRODUCE.md#build-first_2). Stage 5 v0.2 writes 71 edited projections in FP16. The mixed checkpoint, GGUF and MLX exports need separate evaluation.
 
 ## How Swift and this lab change Qwen4
 

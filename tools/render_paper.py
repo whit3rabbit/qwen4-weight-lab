@@ -118,6 +118,18 @@ def main():
     assert (total(base,"thinking_tokens"),total(patch,"thinking_tokens")) == (8055,6542)
     hold = dataset("27",48,4)
     assert sum(len(g) for d in [pair,screened,data,hold] for g in d.values())==1884
+    segments=[]
+    for suite,label in (("gsm8k","GSM8K"),("math500","MATH-500"),("all","Combined")):
+        def counts(name):
+            items=[v for k,v in hold[name].items() if suite in ("all",k[0])]
+            assert len(items)==(48 if suite=="all" else 24)
+            assert all(0<=float(v["thinking_tokens"])<=int(v["tokens"]) for v in items)
+            t=sum(int(v["tokens"]) for v in items)
+            h=sum(int(float(v["thinking_tokens"])) for v in items)
+            return t,h,t-h
+        b,v=counts("base"),counts("first_2")
+        segments.append([label]+[f"{x:,} → {y:,} ({1-y/x:.2%})" for x,y in zip(b,v)])
+    assert b==(27884,16458,11426) and v==(22717,12168,10549)
     confirmation=[]
     for n in ["base","adaptive1","exact","first_2"]:
         v=total(hold[n])
@@ -187,7 +199,7 @@ def main():
         g=screened[n]
         screenrows.append((n,f"{total(g):,}",f"{1-total(g)/total(screened['base']):.2%}",
                            f"{1-total(g,'thinking_tokens')/total(screened['base'],'thinking_tokens'):.2%}"))
-    values = dict(confirmation=bars(confirmation,28000,"Holdout tokens across all 48 attempts"),matched=bars(matched,16000,"Matched control token totals"),followup=bars(two,14000,"Tokens by first_2 strength and rounding"),tiers=bars(tiers,14000,"Generated tokens by retained directions"),controls="".join(controls),repo=REPO,source=SOURCE,revision=REV,per_question="".join(groups),
+    values = dict(segments=table(["Math suite","All generated","Thinking segment","Remainder"],segments,"Holdout · base → first_2 (percent saved)"),confirmation=bars(confirmation,28000,"Holdout tokens across all 48 attempts"),matched=bars(matched,16000,"Matched control token totals"),followup=bars(two,14000,"Tokens by first_2 strength and rounding"),tiers=bars(tiers,14000,"Generated tokens by retained directions"),controls="".join(controls),repo=REPO,source=SOURCE,revision=REV,per_question="".join(groups),
                   energy=bars(energy,45,"Share of squared change by projection family"),
                   rank_fit=bars(ranking,.35,"Fraction of change reconstructed at each fixed rank"),
                   allocation="".join(tiles),strength=bars(scale,21000,"Total generated tokens per alpha"),
