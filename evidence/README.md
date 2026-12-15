@@ -73,3 +73,14 @@ The 1,032 previous rows matched the 1,392-row export on grades, tokens and plan 
 - The precision and spectral tables describe weights. The generation tables describe behavior. Each question is the unit for paired inference. A second seed or variant on that question is not another independent problem.
 
 Run `python tools/verify.py` from the repository root. SHA256SUMS covers data files. The evidence snapshot excludes live session IDs, signed URLs, model files, credentials and personal Drive paths.
+
+### Holdout · 6b9f049d43644d87
+
+| ID | Contents | File |
+|---|---|---|
+| <a id="e27"></a>E27 | 192 trials on 48 reserved questions | [Trials](04-holdout.csv) |
+| <a id="e28"></a>E28 | Numeric answers including one cap | [Grades](holdout-grades.csv) |
+| <a id="e29"></a>E29 | Frozen plan hashes, protocol settings, question hashes and notebook estimates | [Selection](holdout-lock.json) · [Pairs](holdout-pairs.csv) |
+| <a id="e30"></a>E30 | Holdout integrity | [SHA-256](SHA256SUMS.holdout) |
+
+The protocol ID was checked against the original lock before replacing question text with hashes. The four plan hashes match E09.

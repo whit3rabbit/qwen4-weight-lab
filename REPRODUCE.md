@@ -49,3 +49,7 @@ Stage 4 reports separate GSM8K and MATH-500 results plus their pooled token rati
 [Stage 05 notebook](notebooks/05_build_adaptive1.ipynb) uses the Stage 02 and 03a files in Drive. Use a high-RAM runtime with at least 125 GiB free local disk for BF16. Add a Colab secret named `HF_TOKEN` with permission to create and write model repositories. Run all cells to build and upload a private BF16 candidate under the token owner's account. Set `UPLOAD=False` for local verification only.
 
 The default uses α = 1 and the E09 allocation. In the controlled Q3 experiment, BF16 rounding saved 17.10% of generated tokens on 24 problems. Each exported model needs its own benchmark. Enable `BUILD_GGUF` for the mixed Q3 version or `BUILD_MLX` for experimental text-only MLX conversion. Check the resource estimates in the notebook before combining builds. Each format gets a separate model card and repository.
+
+## Reproduce the completed holdout
+
+[Confirmation results](docs/04-holdout.md) use Stage 04 with PHASE=HOLDOUT, FINALIST=first_2, GSM_COUNT=24, HARD_COUNT=24, TRIAL_LIMIT=192, MAX_NEW=4096 and CTX=6144. SWEEP is ignored. Preserve the confirmation lock. A rerun on these questions is a replication of an observed sample. Future tuning requires a new independent test set.

@@ -2,11 +2,13 @@
 
 **How much of a model's shorter reasoning can we recover from a few attention directions?**
 
-On 24 math problems, **`first_2` generated 25.73% fewer tokens** than the Qwen4-35B-A3B base (9,753 vs 13,132). Both answered all 24 correctly. We tested 58 variants on these same questions using a fixed Q3 backbone. `first_2` had the lowest token total. It used fewer tokens than all ten [matched controls](docs/04-discovery.md#matched-controls-and-higher-strengths). Confirmation on unseen questions is still pending.
+On **48 held-out math problems**, the 3.03 MiB `first_2` edit used **18.53% fewer tokens** than base (22,717 vs 27,884). Both scored 48/48. The primary edit, `adaptive1`, scored 47/48 and saved 13.34% including one capped answer. [Holdout results and evidence](docs/04-holdout.md)
+
+On 24 discovery problems, **`first_2` generated 25.73% fewer tokens** than the Qwen4-35B-A3B base (9,753 vs 13,132). Both answered all 24 correctly. We tested 58 variants on these same questions using a fixed Q3 backbone. `first_2` had the lowest token total. It used fewer tokens than all ten [matched controls](docs/04-discovery.md#matched-controls-and-higher-strengths).
 
 [Research paper · HTML](docs/index.html) · [Edit or preview](paper/README.md) · [Reproduce the experiment](REPRODUCE.md) · [Evidence index](evidence/README.md) · [Current status](STATUS.md) · [Guide for coding agents](AGENTS.md)
 
-## Stage 4 results
+## Stage 4 discovery results
 
 | Edit | Tokens | Saved vs base | Thinking tokens saved |
 |---|---:|---:|---:|
@@ -37,7 +39,7 @@ cd qwen4-weight-lab
 python tools/verify.py
 ```
 
-Python 3.10+ is sufficient. The verifier recomputes the allocation, numeric grades and paired comparisons across 1,692 recorded generations. To run inference, follow the [six Colab notebooks](REPRODUCE.md#rerun-the-models). The shortest path to Stage 4 is 02 → 03a → 04.
+Python 3.10+ is sufficient. The verifier recomputes the allocation, numeric grades and paired comparisons across 1,884 recorded generations. To run inference, follow the [six Colab notebooks](REPRODUCE.md#rerun-the-models). The shortest path to Stage 4 is 02 → 03a → 04.
 
 [Build Adaptive1 in Colab](https://colab.research.google.com/github/whit3rabbit/qwen4-weight-lab/blob/main/notebooks/05_build_adaptive1.ipynb) · [Release instructions](REPRODUCE.md#build-adaptive1). Stage 5 still builds `adaptive1`. The BF16, GGUF and MLX exports need separate evaluation.
 

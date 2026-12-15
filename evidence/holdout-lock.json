@@ -1,0 +1,87 @@
+{
+  "protocol": "6b9f049d43644d87",
+  "plans": {
+    "base": "117c9992f6d56936",
+    "adaptive1": "ab493036ef2d2249",
+    "exact": "609f113e941592ec",
+    "first_2": "a71c0bb5238da1ba"
+  },
+  "settings": {
+    "protocol": "adaptive-v1",
+    "phase": "HOLDOUT",
+    "models": {
+      "base": {
+        "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+        "sha": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+        "files": [
+          [
+            "UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+            19360743520
+          ],
+          [
+            "UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00002-of-00002.gguf",
+            11520258240
+          ]
+        ]
+      }
+    },
+    "commit": "e73bdeb3436c60a96ed02f8649078298ee5deea1",
+    "gsm": "740312add88f781978c0658806c59bc2815b9866",
+    "math": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+    "cap": 4096,
+    "context": 6144,
+    "seed": 42,
+    "effort": "xhigh",
+    "source": "e60533f5f3288f36"
+  },
+  "question_hashes": [
+    "86fe2b71d0368de9",
+    "55f20cb38efb1d66",
+    "1549f0d790e3662a",
+    "fd52176d2b1b1b74",
+    "8d90edcb6a60de3c",
+    "8658bcbdfcba8f2a",
+    "fec008c48bff230b",
+    "20bf528bcf306572",
+    "03ce18b8d6366a9d",
+    "3edd037cdc19af53",
+    "04e698196d1e2233",
+    "61133e03df44960a",
+    "90504b505188391e",
+    "06023a7c0c3e8d34",
+    "6a86b7488f4c0c1d",
+    "9f1278816bcf7c88",
+    "fb705c66338f01b7",
+    "f9be945efe0b4e49",
+    "fbeffc623f4b664a",
+    "928d521e95133248",
+    "849aa72185029be1",
+    "10cffa339e5e63d4",
+    "a034da6007379645",
+    "63dd8e14baf1ae9e",
+    "498284229313eb76",
+    "bbc681f9f84a4f61",
+    "e4275b321099a33b",
+    "b2e7f1dad4fc44ea",
+    "cedfb207cf82726a",
+    "fc12b4a2a711e962",
+    "8fc85e2c9d7f3773",
+    "28080f79dc9b743d",
+    "fe90e2d17abcf77c",
+    "768eea8294e36d21",
+    "1dc6d52ee4cb4d2d",
+    "a1e33e634df14087",
+    "e6e8153cea25406c",
+    "bbd06fd6c2b2b32c",
+    "e8b7c0fa500679b0",
+    "498d445a9b8fac8d",
+    "733ad605cf847ae6",
+    "1d06ca139ce8d579",
+    "9bf5ecc4056ca47e",
+    "2e887bd98b7302d7",
+    "8279c96702c2190b",
+    "1b648c5361cba762",
+    "bab97b5d5ad8c4f2",
+    "3777ada5111d0507"
+  ]
+}

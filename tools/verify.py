@@ -113,6 +113,8 @@ def trials(name, count, variants, reference):
         grades += rows("first2-grades.csv")
         inputs += rows("04-directions-addendum.csv")
         grades += rows("directions-grades.csv")
+    if label == "holdout":
+        grades += rows("holdout-grades.csv")
     answers = {(x["name"], x["task"]): x for x in grades if x["experiment"] == label}
     check(len(answers)==count*variants, "answer coverage")
     groups = {}
@@ -155,7 +157,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--reference",default="base",help="Stage 4 comparison variant")
     args = parser.parse_args()
-    for line in ((E/"SHA256SUMS").read_text()+"\n"+(E/"SHA256SUMS.controls").read_text()+"\n"+(E/"SHA256SUMS.strength").read_text()+"\n"+(E/"SHA256SUMS.directions").read_text()+"\n"+(E/"SHA256SUMS.first2").read_text()+"\n"+(E/"SHA256SUMS.extended").read_text()).splitlines():
+    for line in ((E/"SHA256SUMS").read_text()+"\n"+(E/"SHA256SUMS.controls").read_text()+"\n"+(E/"SHA256SUMS.strength").read_text()+"\n"+(E/"SHA256SUMS.directions").read_text()+"\n"+(E/"SHA256SUMS.first2").read_text()+"\n"+(E/"SHA256SUMS.extended").read_text()+"\n"+(E/"SHA256SUMS.holdout").read_text()).splitlines():
         if not line.strip():
             continue
         digest, name = line.split("  ",1)
@@ -164,6 +166,22 @@ def main():
     pair = trials("03-pair.csv",20,2,"base")
     control = trials("03-controlled.csv",20,13,"base")
     discovery = trials("04-discovery.csv",24,58,args.reference)
+    hold = trials("04-holdout.csv",48,4,"base")
+    lock = obj("holdout-lock.json")
+    check(lock["protocol"]=="6b9f049d43644d87" and lock["plans"].keys()==hold.keys(),"frozen selection")
+    check(len(set(lock["question_hashes"]))==48,"unique holdout questions")
+    for name,g in hold.items():
+        check(all(r["plan_hash"]==lock["plans"][name] for r in g.values()), "confirmation plan")
+    for earlier in (discovery,pair,control):
+        check(hold["base"].keys().isdisjoint(earlier["base"]), "holdout overlap")
+    for row in rows("holdout-pairs.csv"):
+        g,b = hold[row["variant"]],hold[row["reference"]]
+        keys = [k for k in g if row["suite"] in ("all",k[0])]
+        joint = [k for k in keys if flag(g[k]["correct"]) and flag(b[k]["correct"])]
+        check(len(keys)==int(row["completed"]) and len(joint)==int(row["joint"]), "holdout coverage")
+        for subset,metric,col in [(keys,"all_saved","tokens"),(joint,"saved_fraction","tokens"),(joint,"thinking_saved","thinking_tokens")]:
+            ratio = sum(float(g[k][col]) for k in subset)/sum(float(b[k][col]) for k in subset)
+            check(abs(1-ratio-float(row[metric]))<1e-9,"holdout "+metric)
     check(not (set(pair["base"]) & set(control["base"])), "stage 3 overlap")
     check(not ((set(pair["base"]) | set(control["base"])) & set(discovery["base"])), "stage 4 overlap")
     for p in (ROOT/"notebooks").glob("*.ipynb"):
@@ -209,7 +227,7 @@ def main():
         actual = sum(int(r["tokens"]) for r in one.values())
         check(actual < min(totals), "control comparison changed")
         print(f"E24 {family} mean {sum(totals)/5:,.1f}, first_2 savings {1-actual*5/sum(totals):.2%}")
-    print("\nVerified 1692 measurements. Raw response extraction and live CUDA inference are outside this check.")
+    print("\nVerified 1884 measurements. Raw response extraction and live CUDA inference are outside this check.")
 
 
 if __name__=="__main__":

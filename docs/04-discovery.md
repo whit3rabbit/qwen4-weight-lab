@@ -63,12 +63,6 @@ Scale 1.75 solved 23/24 and hit the 4,096-token limit on MATH-500 source 142. It
 
 Four MATH-500 problems (498, 142, 421 and 432) added 7,718 tokens under reversal, exceeding the net increase of 7,364. Two problems (142 and 239) account for 873 tokens saved at 1.25 versus 1, exceeding the total 439-token advantage. Against alpha 1, alpha 1.25 was shorter nine times, longer eleven times and tied four times. The direct bootstrap interval spans zero. This supports a follow-up on signed edits. It does not establish a smooth control knob or a best alpha.
 
-## Next experiment
-
-The matched controls and strength sweep are complete. Test direction subsets next. Then compare positive and negative strengths against matched random directions. Choose at most one challenger before opening the reserved questions. See [experiment status](../STATUS.md).
-
-A useful failure criterion is a repeatable increase in caps or accuracy regressions. Retain those rows even if matched-success averages look favorable. A large token count does not by itself identify a reasoning loop.
-
 ## Direction sweep
 
 [E09 plans](../evidence/README.md#e09) · [E18 trials](../evidence/README.md#e18) · [E19 grades and paired intervals](../evidence/README.md#e19)
@@ -126,4 +120,4 @@ Each row uses the same 24 problems and includes failures. The base spent 13,132 
 
 BF16 α = 1.5 saved 12.66% on 23 joint successes but capped on MATH-500 #142. Shuffle 43 saved 15.55% on 23 joint successes but capped on #421, raising its total to 14,036 (6.88% more than base). Each cap cost 4,096 tokens.
 
-Across seeds 42–46, permuting factor coordinates preserved ranks and singular values. These five edits averaged 13,757.8 tokens. Shuffling ranks among equal shapes retained the storage budget while using the destination matrices’ directions. Those five averaged 12,145.2 tokens. The original first_2 used 29.11% and 19.70% fewer tokens respectively than these means. It beat every control on total cost. The shared 24 problems and selection across 58 variants limit generalization. We recommend confirming first_2 at α = 1 on reserved questions.
+Across seeds 42–46, permuting factor coordinates preserved ranks and singular values. These five edits averaged 13,757.8 tokens. Shuffling ranks among equal shapes retained the storage budget while using the destination matrices’ directions. Those five averaged 12,145.2 tokens. The original first_2 used 29.11% and 19.70% fewer tokens respectively than these means. It beat every control on total cost. The shared 24 problems and selection across 58 variants limit generalization. See the subsequent [holdout](04-holdout.md).
