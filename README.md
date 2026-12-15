@@ -77,7 +77,11 @@ Stage 5 v0.2 writes 71 edited projections in FP16. The mixed checkpoint, GGUF an
 
 Quantization and text-only conversion are separate export choices. Token savings measure shorter responses, not a reduction in model parameters.
 
-This project was inspired by [Sparks of Weight-Space Programming](https://rikiyat.github.io/blog/weight-space-programming/). We use a trained teacher as a source of candidate edits. Independent discovery of a reasoning mechanism, broader accuracy preservation, and runtime acceleration remain open questions.
+## Connection to weight-space programming
+
+[Sparks of Weight-Space Programming](https://rikiyat.github.io/blog/weight-space-programming/) by Rikiya Takehi and colleagues inspired this project. Their experiments explore whether an LLM such as Astra can read and write neural network weights directly.
+
+SwiftCut shares the idea of changing behavior by editing weights. We didn’t use Astra to design or apply the edits. We used SVD to extract a compact update from the differences Swift learned during post-training, then tested how much of its effect on math response length carried over to Qwen4.
 
 ## Sources and reuse
 
