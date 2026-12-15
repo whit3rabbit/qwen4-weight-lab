@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Can a small attention edit shorten reasoning? · Qwen4 Weight Lab</title>
-<meta name="description" content="A reproducible study of 130 attention matrices, a 3.39 MiB edit and 1,692 recorded generations from Qwen4 and Swift-Qwen4.">
+<meta name="description" content="A reproducible study of 130 attention matrices, a 3.39 MiB edit and 1,884 recorded generations from Qwen4 and Swift-Qwen4.">
 <style>
 :root{--paper:#faf9f5;--ink:#192638;--muted:#536074;--accent:#3746a8;--green:#087466;--orange:#b54720;--line:#d7d9dd;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
@@ -99,25 +99,25 @@ footer{border-top:1px solid var(--line);border-bottom:0;flex-wrap:wrap}
 </header>
 <main id="top">
 <div class="hero">
-<div class="kicker">Research note 01 &nbsp; / &nbsp; Updated December 13, 2026</div>
+<div class="kicker">Research note 01 &nbsp; / &nbsp; Updated December 15, 2026</div>
 <h1>Can a small attention edit<br><em>shorten reasoning?</em></h1>
-<p class="dek">We traced the differences between Qwen4 and Swift-Qwen4 to 130 attention matrices, then tested how much of the change we could keep in 3.39 MiB.</p>
-<div class="byline"><b>Qwen4 Weight Lab</b><span>Exploratory study</span><a href="{{repo}}/commit/{{revision}}">Evidence snapshot · fffe393</a></div>
+<p class="dek">We traced the differences between Qwen4 and Swift-Qwen4 to 130 attention matrices, then tested how much of the change we could keep in 3.03 MiB.</p>
+<div class="byline"><b>Qwen4 Weight Lab</b><span>Discovery and confirmation</span><a href="{{repo}}/commit/{{revision}}">Evidence snapshot · b9a0a02</a></div>
 <div class="lead">
-<div class="leadtop"><span class="label">Generated tokens · 24 math problems</span><b>14.53% fewer tokens</b></div>
-<div class="leadrow"><span>Base</span><div><i style="width:100%"></i></div><b>13,132</b></div>
-<div class="leadrow alt"><span>Adaptive1</span><div><i style="width:85.47%"></i></div><b>11,224</b></div>
-<div class="note">Both answered 24 of 24 correctly. The 95% paired bootstrap interval for token savings was 6.79% to 20.94%. <a href="{{source}}/evidence/04-discovery.csv">Trial data ↗</a></div>
+<div class="leadtop"><span class="label">Holdout · 48 math problems</span><b>18.53% fewer tokens</b></div>
+<div class="leadrow"><span>Base</span><div><i style="width:100%"></i></div><b>27,884</b></div>
+<div class="leadrow alt"><span>first_2</span><div><i style="width:81.47%"></i></div><b>22,717</b></div>
+<div class="note">Both answered 48 of 48 correctly. The 95% paired bootstrap interval for token savings was 11.02% to 25.42%. <a href="{{source}}/evidence/04-holdout.csv">Trial data ↗</a></div>
 </div>
 </div>
 <div class="layout">
 <nav aria-label="Article sections"><strong>Contents</strong>
-<a href="#abstract">Abstract</a><a href="#location">01 &nbsp; The scan</a><a href="#edit">02 &nbsp; The edit</a><a href="#design">03 &nbsp; Experiment</a><a href="#results">04 &nbsp; Results</a><a href="#strength">05 &nbsp; Strength</a><a href="#limits">06 &nbsp; Limits</a><a href="#summary">Summary</a><a href="#reproduce">Data &amp; code</a></nav>
+<a href="#abstract">Abstract</a><a href="#location">01 &nbsp; The scan</a><a href="#edit">02 &nbsp; The edit</a><a href="#design">03 &nbsp; Experiment</a><a href="#results">04 &nbsp; Results</a><a href="#strength">05 &nbsp; Strength</a><a href="#holdout">Holdout</a><a href="#limits">06 &nbsp; Limits</a><a href="#summary">Summary</a><a href="#reproduce">Data &amp; code</a></nav>
 <article>
 <section id="abstract">
 <h2>Abstract</h2>
 <p>Can a small part of a trained model’s weight update reduce the number of tokens it generates? We compared two Qwen4-35B-A3B checkpoints, extracted their differences, and varied the attention weights while keeping a quantized backbone fixed. We selected a compressed edit on 20 grade-school math problems. On 24 fresh discovery problems, that edit reduced total generation by 14.53% and tokens before the end-of-thinking marker by 18.78%. Both the edited model and its baseline answered all 24 correctly. [E07] [E10]</p>
-<p>One randomized control saved more tokens in aggregate. Several long questions also had a large effect on the ranking. The measurements support a reduction on this sample. They leave open how much the learned directions matter and whether the change preserves accuracy on other tasks.</p>
+<p>One randomized control saved more tokens than adaptive1 in discovery. We then froze a 107-direction challenger, first_2. On 48 reserved questions it saved 18.53% versus base with 48 correct. Adaptive1 saved 13.34% with one capped failure. [E27] [E29] Several long questions also had a large effect on the ranking. The measurements support a reduction on this sample. They leave open how much the learned directions matter and whether the change preserves accuracy on other tasks.</p>
 </section>
 <section id="location">
 <div class="kicker">01 / Checkpoint comparison</div>
@@ -230,20 +230,30 @@ footer{border-top:1px solid var(--line);border-bottom:0;flex-wrap:wrap}
 <p>Without BF16 rounding, α = 1.75 increased cost by 5.60% and α = 2 saved 15.17% versus base. With rounding, α = 1.25 and 1.75 saved 12.67% and 9.50%. Both fell short of the 15.06% savings at α = 1. [E21] [E24]</p>
 <aside>With BF16 rounding at α = 1.5, savings reached 12.66% on 23 joint successes. Including a capped response on MATH-500 #142 raised the total to 14,154 tokens, 7.78% above base. [E24] [E25]</aside>
 </section>
+<section id="holdout">
+<div class="kicker">Confirmation · 48 reserved questions</div>
+<h2>The token reduction held up on new math problems</h2>
+<p>We froze adaptive1 as the primary edit and first_2 at α = 1 as the challenger. Each model answered 24 GSM8K and 24 MATH-500 questions outside the earlier samples. The challenger saved 10.68% on GSM8K and 20.38% on MATH-500 compared with base. Its pooled savings fell from 25.73% in discovery to 18.53% on the holdout. [E27] [E29]</p>
+<figure>{{confirmation}}
+<figcaption><b>Fig. 10</b> Total tokens including failures. Base, exact and first_2 scored 48/48. Adaptive1 scored 47/48. Exact saved 15.64% versus base and adaptive1 saved 13.34%. [E27] [E28]</figcaption></figure>
+<p>Compared with base, first_2 shortened 32 answers, lengthened nine and tied seven. Thinking tokens fell 26.07%. Removing any single question left at least 14.75% total savings. [E29]</p>
+<aside>On MATH-500 #9, adaptive1 hit 4,096 tokens while first_2 finished in 2,489. This accounts for the entire 1,447-token aggregate advantage. On 47 shared successes, first_2 used 160 more tokens than adaptive1 (−0.80% savings, 95% interval −3.94% to 1.47%). [E27] [E29]</aside>
+<p><a href="{{source}}/docs/04-holdout.md">Holdout methods and results</a> · <a href="{{source}}/evidence/holdout-lock.json">Frozen selection</a> · Checksums [E30]</p>
+</section>
 <section id="limits">
 <div class="kicker">06 / Reading the evidence</div>
 <h2>What the numbers can support</h2>
 <h3>Sample size and uncertainty</h3>
-<p>The 1,692 generations comprise 40 published-pair trials, 260 screening trials and 1,392 discovery trials. They cover <strong>64 distinct questions</strong>. The primary discovery comparison has 24 pairs. The 95% interval resamples questions within each suite 4,000 times and recomputes the ratio of token totals. Longer problems have more influence. The interval does not account for selecting among many variants. [E05] [E07] [E10] [E12] [E15] [E18] [E21] [E24]</p>
+<p>The 1,884 generations comprise 40 published-pair trials, 260 screening trials, 1,392 discovery trials and 192 holdout trials. They cover <strong>112 distinct questions</strong>. The primary discovery comparison has 24 pairs. The 95% interval resamples questions within each suite 4,000 times and recomputes the ratio of token totals. Longer problems have more influence. The interval does not account for selecting among many variants. [E05] [E07] [E10] [E12] [E15] [E18] [E21] [E24]</p>
 <h3>Selection and generalization</h3>
-<p>We used the screening set to choose adaptive1. We then used the discovery questions repeatedly to investigate alternatives. A separate holdout was reserved. This snapshot contains no holdout result, no coding evaluation and no evidence that accuracy is preserved across broader tasks.</p>
+<p>We used the screening set to choose adaptive1. We then used the discovery questions repeatedly to investigate alternatives. We fixed the challenger before testing 48 separate questions. These math results cannot establish preserved accuracy on broader tasks such as coding.</p>
 <h3>What was actually deployed</h3>
 <p>We merged edits into FP16 attention weights before generation. The 3.39 MiB figure describes stored FP32 factors. We did not measure a separate adapter kernel, end-to-end deployment cost, or performance on Apple Silicon. Simulated weight quantization and measured GGUF generation answer different questions. [E04] [E06]</p>
 </section>
 <section id="summary">
 <div class="kicker">Summary</div>
 <h2>A smaller update, a narrower claim</h2>
-<p>On the 24 discovery questions, a 119-component attention edit reduced total generated tokens by 14.53% and thinking-segment tokens by 18.78%. Both models solved the same 24 questions. An exploratory 107-component edit saved 25.73% versus base. Its advantage over adaptive1 came from the MATH-500 subset. [E18] [E19] The experiment establishes a measured reduction on this sample. Which components caused it, and how reliably it transfers, remain open.</p>
+<p>On the 24 discovery questions, a 119-component attention edit reduced total generated tokens by 14.53% and thinking-segment tokens by 18.78%. Both models solved the same 24 questions. An exploratory 107-component edit saved 25.73% versus base. Its advantage over adaptive1 came from the MATH-500 subset. [E18] [E19] On the holdout, first_2 saved 18.53% versus base, with both solving 48/48. Its advantage over adaptive1 depended on a single capped answer. [E27] [E29]</p>
 </section>
 <section id="reproduce">
 <div class="kicker">Data and code</div>
@@ -254,7 +264,7 @@ cd qwen4-weight-lab
 git checkout {{revision}}
 python tools/verify.py</pre>
 <ul class="source-list">
-<li><a href="{{source}}/evidence/README.md">Evidence index E00–E26</a> · measurement definitions, files and checksums</li>
+<li><a href="{{source}}/evidence/README.md">Evidence index E00–E30</a> · measurement definitions, files and checksums</li>
 <li><a href="{{source}}/REPRODUCE.md">Reproduction guide and six Colab notebooks</a> · full experiment protocol</li>
 <li><a href="{{source}}/docs/04-discovery.md">Discovery analysis</a> · controls, uncertainty and individual outliers</li>
 <li><a href="{{repo}}/blob/main/STATUS.md">Current research status</a> · updated separately from this paper</li>
