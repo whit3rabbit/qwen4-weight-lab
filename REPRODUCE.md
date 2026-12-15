@@ -44,11 +44,11 @@ Compute savings as one minus the sum of candidate tokens divided by the sum of r
 
 Stage 4 reports separate GSM8K and MATH-500 results plus their pooled token ratio. Longer problems carry more weight. Discovery confidence intervals use a stratified paired bootstrap over questions, not a guarantee for unseen data. The first stage's numerical scan and the generation experiments answer different questions.
 
-## Build first_2
+## Build SwiftCut
 
 [Stage 05 notebook](notebooks/05_build_adaptive1.ipynb) uses the Stage 02 and 03a files in Drive. Use a high-RAM runtime with at least 125 GiB free local disk for the mixed checkpoint. Add a Colab secret named `HF_TOKEN` with permission to create and write model repositories. Run all cells to build and upload a private mixed-precision candidate under the token owner's account. Set `UPLOAD=False` for local verification only.
 
-Version 0.2 uses the frozen first_2 plan (α = 1, E29 hash a71c0bb5238da1ba). The historical filename keeps existing links working. BUILD_MIXED stores 71 edited matrices in FP16 and preserves original dtypes elsewhere. Verify loader dtypes before evaluation. Each exported model needs its own benchmark. Enable `BUILD_GGUF` for the mixed Q3 version or `BUILD_MLX` for experimental text-only MLX conversion. Check the resource estimates in the notebook before combining builds. Each format gets a separate model card and repository.
+SwiftCut v0.2 uses the frozen first_2 plan (α = 1, E29 hash a71c0bb5238da1ba). The historical filename keeps existing links working. BUILD_MIXED stores 71 edited matrices in FP16 and preserves original dtypes elsewhere. Verify loader dtypes before evaluation. Each exported model needs its own benchmark. Enable `BUILD_GGUF` for the mixed Q3 version or `BUILD_MLX` for experimental text-only MLX conversion. Check the resource estimates in the notebook before combining builds. Each format gets a separate model card and repository.
 
 ## Reproduce the completed holdout
 

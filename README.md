@@ -1,12 +1,12 @@
-# Qwen4 Weight Lab
+# SwiftCut · Qwen4 Weight Lab
 
-**Can a small attention edit shorten responses to math problems?**
+**SwiftCut is not a pruned model.** The “cut” applies to the weight delta, the difference between Swift-Qwen4 and Qwen4. We keep 107 directions from that difference and apply them to 71 attention matrices. The edit preserves Qwen4’s architecture and parameter count. The 3.03 MiB figure measures the FP32 factors alone. The experiment logs call this edit `first_2`.
 
-On **48 held-out math problems**, the 3.03 MiB `first_2` edit used **18.53% fewer tokens** than base (22,717 vs 27,884). Both scored 48/48. The primary edit, `adaptive1`, scored 47/48 and saved 13.34% including one capped answer. [Holdout results and evidence](docs/04-holdout.md)
+On **48 held-out math problems**, SwiftCut used **18.53% fewer tokens** than base (22,717 vs 27,884). Both scored 48/48. The primary edit, `adaptive1`, scored 47/48 and saved 13.34% including one capped answer. [Holdout results and evidence](docs/04-holdout.md)
 
 **Math only.** These results cover a fixed Q3 backbone. We have no measurements for coding, planning, writing or other non-math tasks.
 
-| Holdout | Generated tokens, base → first_2 | Total saved | Thinking segment saved |
+| Holdout | Generated tokens, base → SwiftCut | Total saved | Thinking segment saved |
 |---|---:|---:|---:|
 | GSM8K (24) | 5,320 → 4,752 | 10.68% | 21.00% |
 | MATH-500 (24 selected) | 22,564 → 17,965 | 20.38% | 27.04% |
@@ -14,7 +14,7 @@ On **48 held-out math problems**, the 3.03 MiB `first_2` edit used **18.53% fewe
 
 The thinking segment counts generated tokens before the closing `</think>` marker. It accounted for 4,290 of the 5,167 tokens saved. [Segment breakdown](docs/04-holdout.md#where-the-tokens-were-saved)
 
-On 24 discovery problems, **`first_2` generated 25.73% fewer tokens** than the Qwen4-35B-A3B base (9,753 vs 13,132). Both answered all 24 correctly. We tested 58 variants on these same questions using a fixed Q3 backbone. `first_2` had the lowest token total. It used fewer tokens than all ten [matched controls](docs/04-discovery.md#matched-controls-and-higher-strengths).
+On 24 discovery problems, **SwiftCut generated 25.73% fewer tokens** than the Qwen4-35B-A3B base (9,753 vs 13,132). Both answered all 24 correctly. We tested 58 variants on these same questions using a fixed Q3 backbone. SwiftCut had the lowest token total. It used fewer tokens than all ten [matched controls](docs/04-discovery.md#matched-controls-and-higher-strengths).
 
 [Research paper · HTML](docs/index.html) · [Edit or preview](paper/README.md) · [Reproduce the experiment](REPRODUCE.md) · [Evidence index](evidence/README.md) · [Current status](STATUS.md) · [Guide for coding agents](AGENTS.md)
 
@@ -51,15 +51,15 @@ python tools/verify.py
 
 Python 3.10+ is sufficient. The verifier recomputes the allocation, numeric grades and paired comparisons across 1,884 recorded generations. To run inference, follow the [six Colab notebooks](REPRODUCE.md#rerun-the-models). The shortest path to Stage 4 is 02 → 03a → 04.
 
-[Build first_2 in Colab](https://colab.research.google.com/github/whit3rabbit/qwen4-weight-lab/blob/main/notebooks/05_build_adaptive1.ipynb) · [Release instructions](REPRODUCE.md#build-first_2). Stage 5 v0.2 writes 71 edited projections in FP16. The mixed checkpoint, GGUF and MLX exports need separate evaluation.
+[Build SwiftCut in Colab](https://colab.research.google.com/github/whit3rabbit/qwen4-weight-lab/blob/main/notebooks/05_build_adaptive1.ipynb) · [Release instructions](REPRODUCE.md#build-swiftcut). Stage 5 v0.2 writes 71 edited projections in FP16. The mixed checkpoint, GGUF and MLX exports need separate evaluation.
 
 ## How Swift and this lab change Qwen4
 
 **Swift learns through post-training.** [UkisAI](https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B#training-approach) uses on-policy distillation to train on Qwen4’s own generations. It penalizes token choices associated with overthinking without directly rewarding shorter answers.
 
-**We edit weights directly.** We subtract the original Qwen4 weights from Swift’s published weights. For [adaptive1](docs/02-factorization.md), we use singular value decomposition (SVD) to select 119 directions from that difference and add them back to 71 original attention matrices. For `first_2`, we cap each matrix at two directions, keeping 107 in 3.03 MiB. In Stage 4 we write the edited weights in FP16, keep the Q3 experts fixed, and run no further training.
+**We edit weights directly.** We subtract the original Qwen4 weights from Swift’s published weights. For [adaptive1](docs/02-factorization.md), we use singular value decomposition (SVD) to select 119 directions from that difference and add them back to 71 original attention matrices. For SwiftCut, we cap each matrix at two directions, keeping 107 in 3.03 MiB. In Stage 4 we write the edited weights in FP16, keep the Q3 experts fixed, and run no further training.
 
-Patch sizes measure stored FP32 factors. Deployed size and runtime overhead are separate questions.
+Quantization and text-only conversion are separate export choices. Token savings measure shorter responses, not a reduction in model parameters.
 
 This project was inspired by [Sparks of Weight-Space Programming](https://rikiyat.github.io/blog/weight-space-programming/). We use a trained teacher as a source of candidate edits. Independent discovery of a reasoning mechanism, broader accuracy preservation, and runtime acceleration remain open questions.
 

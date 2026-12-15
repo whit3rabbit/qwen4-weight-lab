@@ -17,7 +17,7 @@ The primary edit adaptive1 saved 13.34% across all holdout attempts with one reg
 ## Next experiments
 
 1. Keep the completed holdout closed to tuning. Use fresh questions for any new selection.
-2. Test first_2 at α = 1 with FP16 attention on the target runtime. Benchmark actual mixed-precision, GGUF and MLX exports separately. Stage 05 v0.2 builds first_2. Only the controlled Q3 math experiment has holdout results. Test the released artifacts before reporting performance.
+2. Test first_2 at α = 1 with FP16 attention on the target runtime. Benchmark actual mixed-precision, GGUF and MLX exports separately. Stage 05 v0.2 builds SwiftCut (experiment `first_2`). Only the controlled Q3 math experiment has holdout results. Test the released artifacts before reporting performance.
 3. Check coding and instruction following before making broader capability claims.
 
 ## Unresolved

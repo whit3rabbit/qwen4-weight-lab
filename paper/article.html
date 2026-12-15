@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Can a small attention edit shorten math responses? · Qwen4 Weight Lab</title>
+<title>SwiftCut · Can a small attention edit shorten math responses? · Qwen4 Weight Lab</title>
 <meta name="description" content="A reproducible study of 130 attention matrices, a 3.39 MiB edit and 1,884 recorded generations from Qwen4 and Swift-Qwen4.">
 <style>
 :root{--paper:#faf9f5;--ink:#192638;--muted:#536074;--accent:#3746a8;--green:#087466;--orange:#b54720;--line:#d7d9dd;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -101,12 +101,12 @@ footer{border-top:1px solid var(--line);border-bottom:0;flex-wrap:wrap}
 <div class="hero">
 <div class="kicker">Research note 01 &nbsp; / &nbsp; Updated December 15, 2026</div>
 <h1>Can a small attention edit<br><em>shorten math responses?</em></h1>
-<p class="dek">We traced the differences between Qwen4 and Swift-Qwen4 to 130 attention matrices, then tested how much of the change we could keep in 3.03 MiB.</p>
+<p class="dek">SwiftCut keeps a small part of the weight difference between Swift-Qwen4 and Qwen4. Its 3.03 MiB of factors update 71 attention matrices.</p>
 <div class="byline"><b>Qwen4 Weight Lab</b><span>Discovery and confirmation</span><a href="{{repo}}/commit/{{revision}}">Evidence snapshot · b9a0a02</a></div>
 <div class="lead">
 <div class="leadtop"><span class="label">Holdout · 48 math problems</span><b>18.53% fewer tokens</b></div>
 <div class="leadrow"><span>Base</span><div><i style="width:100%"></i></div><b>27,884</b></div>
-<div class="leadrow alt"><span>first_2</span><div><i style="width:81.47%"></i></div><b>22,717</b></div>
+<div class="leadrow alt"><span>SwiftCut</span><div><i style="width:81.47%"></i></div><b>22,717</b></div>
 <div class="note">Both answered 48 of 48 correctly. The 95% paired bootstrap interval for token savings was 11.02% to 25.42%. <a href="{{source}}/evidence/04-holdout.csv">Trial data ↗</a></div>
 </div>
 </div>
@@ -116,8 +116,9 @@ footer{border-top:1px solid var(--line);border-bottom:0;flex-wrap:wrap}
 <article>
 <section id="abstract">
 <h2>Abstract</h2>
+<p><strong>SwiftCut is not a pruned model.</strong> We compress the weight update derived from Swift-Qwen4. The base model retains its architecture, layers, experts and parameter count. Quantization is a separate export step. [E09] [E18]</p>
 <p>Can a small part of a trained model’s weight update reduce the number of tokens it generates on math questions? We compared two Qwen4-35B-A3B checkpoints, extracted their differences, and varied the attention weights while keeping a quantized backbone fixed. We selected a compressed edit on 20 grade-school math problems. On 24 fresh discovery problems, that edit reduced total generation by 14.53% and tokens before the end-of-thinking marker by 18.78%. Both the edited model and its baseline answered all 24 correctly. [E07] [E10]</p>
-<p>One randomized control saved more tokens than adaptive1 in discovery. We then froze a 107-direction challenger, first_2. On 48 reserved math questions it saved 18.53% versus base with 48 correct. Adaptive1 saved 13.34% with one capped failure. [E27] [E29] Several long questions also had a large effect on the ranking. The measurements support a reduction on this sample. They leave open how much the learned directions matter and whether the change preserves accuracy on other tasks.</p>
+<p>One randomized control saved more tokens than adaptive1 in discovery. We then froze SwiftCut, the 107-direction challenger recorded as <code>first_2</code>. On 48 reserved math questions it saved 18.53% versus base with 48 correct. Adaptive1 saved 13.34% with one capped failure. [E27] [E29] Several long questions also had a large effect on the ranking. The measurements support a reduction on this sample. They leave open how much the learned directions matter and whether the change preserves accuracy on other tasks.</p>
 </section>
 <section id="location">
 <div class="kicker">01 / Checkpoint comparison</div>
