@@ -8,7 +8,7 @@ llama.cpp refuses to load that file. This tool runs the official converter, then
 pair into one attn_qkv_gate adapter, keeping alpha / rank exact.
 
     python tools/lora_gguf.py --llama-cpp ~/llama.cpp --adapter ./SwiftCut-LoRA \
-        --config ./qwen4-config --out swiftcut-v0.2.1-lora.gguf [--base-gguf q3-00001.gguf ...]
+        --config ./qwen4-config --out swiftcut-v0.2.1-lora.gguf [--name NAME] [--base-gguf q3-00001.gguf ...]
 
 --config is a folder holding the base model's config.json. --base-gguf checks every
 adapter tensor against a base GGUF's header the way llama.cpp does at load time.
@@ -55,6 +55,7 @@ def main():
     ap.add_argument("--adapter", required=True, type=Path, help="PEFT folder with adapter_config.json")
     ap.add_argument("--config", required=True, type=Path, help="folder with the base config.json")
     ap.add_argument("--out", required=True, type=Path)
+    ap.add_argument("--name", help="general.name to store (default: the converter's, from the folder name)")
     ap.add_argument("--base-gguf", nargs="*", type=Path, default=[], help="base GGUF shard(s) to check against")
     a = ap.parse_args()
     sys.path.insert(0, str(a.llama_cpp / "gguf-py"))
@@ -127,6 +128,9 @@ def main():
     w = GGUFWriter(str(a.out), arch)
     for k, f in fields.items():
         if k == "general.architecture":
+            continue
+        if k == "general.name" and a.name:
+            w.add_name(a.name)
             continue
         vt = f.types[0]
         if vt == GGUFValueType.ARRAY:

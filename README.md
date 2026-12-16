@@ -17,6 +17,7 @@ GitHub Pages serves the paper from the `docs/` folder on `main`. The same page i
 | MLX · 4-bit affine, dense attention with 71 FP16 edits, text only | [SwiftCut-Qwen4-35B-A3B-v0.2.1-MLX-4bit](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-MLX-4bit) | 33.1 GB · 7 shards | Published · not yet run on Apple Silicon |
 | LoRA · PEFT, FP32 factors, exact | [SwiftCut-Qwen4-35B-A3B-v0.2.1-LoRA](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-LoRA) | 4.2 MB | Published · runtime use not measured |
 | LoRA · PEFT, FP16 factors | [SwiftCut-Qwen4-35B-A3B-v0.2.1-LoRA-FP16](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-LoRA-FP16) | 2.1 MB | Published · runtime use not measured |
+| LoRA · llama.cpp GGUF, FP32, for stock Qwen4 GGUFs | [SwiftCut-Qwen4-35B-A3B-v0.2.1-LoRA-GGUF](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-LoRA-GGUF) | 5.5 MB | Published · runtime use not measured |
 
 Every release applies the frozen `first_2` plan at α = 1 (E29 hash a71c0bb5238da1ba) and records its revisions, checksums and changed tensors in BUILD.json and SHA256SUMS. The holdout measured the controlled Q3 experiment, not these exported files, so each export needs its own evaluation before anyone reports its performance.
 
@@ -89,7 +90,7 @@ Those are the same tensors the Safetensors release ships. Loading that repositor
 
 ### Use the LoRA with llama.cpp on a GGUF you already have
 
-llama.cpp can add a LoRA at load time with `--lora`, so you can keep a stock Qwen4-35B-A3B GGUF and apply the edit on top of it. The PEFT file needs converting first. llama.cpp's own `convert_lora_to_gguf.py` reorders rows the same way its base converter does. But Qwen4 GGUFs fuse `in_proj_qkv` and `in_proj_z` into one `attn_qkv_gate` tensor, and the LoRA converter leaves them separate, so llama.cpp refuses its output: `LoRA tensor 'blk.14.attn_qkv.weight' does not exist in base model`. [tools/lora_gguf.py](tools/lora_gguf.py) runs that converter, then joins each pair into one `attn_qkv_gate` adapter with the scale kept exact.
+llama.cpp can add a LoRA at load time with `--lora`, so you can keep a stock Qwen4-35B-A3B GGUF and apply the edit on top of it. The converted file is published as [SwiftCut-Qwen4-35B-A3B-v0.2.1-LoRA-GGUF](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-LoRA-GGUF): download it and pass it to `--lora`. To build it yourself, convert the PEFT file. llama.cpp's own `convert_lora_to_gguf.py` reorders rows the same way its base converter does. But Qwen4 GGUFs fuse `in_proj_qkv` and `in_proj_z` into one `attn_qkv_gate` tensor, and the LoRA converter leaves them separate, so llama.cpp refuses its output: `LoRA tensor 'blk.14.attn_qkv.weight' does not exist in base model`. [tools/lora_gguf.py](tools/lora_gguf.py) runs that converter, then joins each pair into one `attn_qkv_gate` adapter with the scale kept exact.
 
 ```bash
 git clone https://github.com/ggml-org/llama.cpp && git -C llama.cpp checkout e73bdeb3436c60a96ed02f8649078298ee5deea1
@@ -97,8 +98,8 @@ pip install torch numpy safetensors sentencepiece "transformers>=5.27.1"   # tes
 hf download cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-LoRA --local-dir swiftcut-lora
 hf download Qwen/Qwen4-35B-A3B config.json --revision c93e56b88723044caa5fb44d752795e41f7a0cc8 --local-dir qwen4-config
 python tools/lora_gguf.py --llama-cpp llama.cpp --adapter swiftcut-lora --config qwen4-config \
-    --out swiftcut-v0.2.1-lora.gguf --base-gguf /path/to/Qwen4-35B-A3B-UD-Q3_K_XL-0000*.gguf
-llama-server -m /path/to/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf --lora swiftcut-v0.2.1-lora.gguf
+    --name SwiftCut-Qwen4-35B-A3B-v0.2.1-LoRA --out SwiftCut-Qwen4-35B-A3B-v0.2.1-LoRA-F32.gguf --base-gguf /path/to/Qwen4-35B-A3B-UD-Q3_K_XL-0000*.gguf
+llama-server -m /path/to/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf --lora SwiftCut-Qwen4-35B-A3B-v0.2.1-LoRA-F32.gguf
 ```
 
 These checks were run on the pinned llama.cpp commit and the Unsloth UD-Q3_K_XL base, on CPU with no GPU:
