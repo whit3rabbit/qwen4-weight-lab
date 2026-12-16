@@ -2,7 +2,7 @@
 
 **Can a small attention edit, copied out of Swift-Qwen4, make Qwen4-35B-A3B answer math problems in fewer tokens?** On 48 held-out math problems, yes: SwiftCut used **18.53% fewer generated tokens** than base and matched it at 48/48 (E27–E30).
 
-**[Read the research paper](https://whit3rabbit.github.io/qwen4-weight-lab/)** · [Holdout results](docs/04-holdout.md) · [Reproduce](REPRODUCE.md) · [Evidence index](evidence/README.md) · [Status](STATUS.md) · [Model on Hugging Face](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B)
+**[Read the research paper](https://whit3rabbit.github.io/qwen4-weight-lab/)** · [Holdout results](docs/04-holdout.md) · [Reproduce](REPRODUCE.md) · [Evidence index](evidence/README.md) · [Status](STATUS.md) · [Model](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1) · [GGUF](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-GGUF)
 
 [![Holdout: SwiftCut generated 22,717 tokens versus 27,884 for base on 48 math problems, both 48/48 correct](docs/figures/holdout.svg)](https://whit3rabbit.github.io/qwen4-weight-lab/#holdout)
 
@@ -10,15 +10,27 @@ GitHub Pages serves the paper from the `docs/` folder on `main`. The same page i
 
 ## Models and LoRA adapters
 
-| Format | Hugging Face repository | Status |
-|---|---|---|
-| Standalone · BF16 with FP16 edits | [SwiftCut-Qwen4-35B-A3B](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B) | Published · release artifact not yet benchmarked |
-| GGUF · Q3_K_XL with FP16 attention | SwiftCut-Qwen4-35B-A3B-GGUF | Not published · [build in Colab](REPRODUCE.md#build-swiftcut) |
-| MLX · 4-bit | SwiftCut-Qwen4-35B-A3B-MLX-4bit | Not published · experimental build in Colab |
-| LoRA · FP32 | SwiftCut-Qwen4-35B-A3B-LoRA | Planned |
-| LoRA · FP16 | SwiftCut-Qwen4-35B-A3B-LoRA-FP16 | Planned |
+| Format | Hugging Face repository | Size | Status |
+|---|---|---:|---|
+| Safetensors · BF16 with 71 FP16 edited projections | [SwiftCut-Qwen4-35B-A3B-v0.2.1](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1) | 113.6 GB · 33 shards | Published · not yet benchmarked |
+| GGUF · Q3_K_XL with 130 FP16 attention projections, text only | [SwiftCut-Qwen4-35B-A3B-v0.2.1-GGUF](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-GGUF) | 32.1 GB · 2 parts | Published · not yet benchmarked |
+| MLX · 4-bit | — | — | Not published · experimental build in Colab |
+| LoRA · FP32 and FP16 | — | — | Planned |
 
-The holdout measured the controlled Q3 experiment, not these exported files. Each export needs its own evaluation before reporting its performance.
+Both releases apply the frozen `first_2` plan at α = 1 (E29 hash a71c0bb5238da1ba). The holdout measured the controlled Q3 experiment, not these exported files. Each export needs its own evaluation before reporting its performance. Revisions, checksums and the changed tensors are in each repository's BUILD.json and SHA256SUMS.
+
+```bash
+# GGUF with llama.cpp: pass the repository; llama-server fetches both parts
+llama-server -hf cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-GGUF -c 6144 -ngl 30 -ot per_layer_token_embd=CPU
+```
+
+```python
+# Safetensors with Transformers: use the bundled tokenizer-compat subfolder
+from transformers import AutoTokenizer, AutoModelForMultimodalLM
+repo = "cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1"
+tok = AutoTokenizer.from_pretrained(repo, subfolder="tokenizer-compat")
+model = AutoModelForMultimodalLM.from_pretrained(repo, dtype="auto", device_map="auto")
+```
 
 [Build the models in Colab](https://colab.research.google.com/github/whit3rabbit/qwen4-weight-lab/blob/main/notebooks/05_build_adaptive1.ipynb) · [Build instructions](REPRODUCE.md#build-swiftcut) · [Qwen4 base model](https://huggingface.co/Qwen/Qwen4-35B-A3B)
 
