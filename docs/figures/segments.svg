@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" role="img">
+<title>SwiftCut token savings split into thinking and remainder, by math suite</title>
+<rect width="900" height="360" rx="14" fill="#faf9f5" stroke="#d7d9dd"/>
+<text x="36" y="46" font-family="Georgia,'Times New Roman',serif" font-size="25" fill="#192638" font-weight="normal" text-anchor="start">Where SwiftCut saved tokens</text>
+<text x="36" y="74" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="14" fill="#536074" font-weight="normal" text-anchor="start">Holdout generated tokens split at the closing &lt;/think&gt; marker · all 48 pairs have a boundary</text>
+<rect x="36" y="92" width="14" height="14" rx="2" fill="#3746a8"/>
+<text x="58" y="104" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="14" fill="#192638" font-weight="normal" text-anchor="start">thinking</text>
+<rect x="140" y="92" width="14" height="14" rx="2" fill="#afbcef"/>
+<text x="162" y="104" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="14" fill="#192638" font-weight="normal" text-anchor="start">remainder</text>
+<text x="36" y="140" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="15" fill="#192638" font-weight="700" text-anchor="start">GSM8K · 24</text>
+<text x="864" y="140" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="15" fill="#087466" font-weight="700" text-anchor="end">−568 tokens (10.68%)</text>
+<text x="178" y="167" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="14" fill="#536074" font-weight="normal" text-anchor="end">base</text>
+<rect x="190" y="152" width="68.0" height="20" fill="#3746a8"/>
+<rect x="258.0" y="152" width="68.7" height="20" fill="#afbcef"/>
+<text x="336.749" y="167" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="14" fill="#192638" font-weight="normal" text-anchor="start">5,320</text>
+<text x="178" y="193" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="14" fill="#536074" font-weight="normal" text-anchor="end">SwiftCut</text>
+<rect x="190" y="178" width="53.7" height="20" fill="#3746a8"/>
+<rect x="243.7" y="178" width="68.4" height="20" fill="#afbcef"/>
+<text x="322.149" y="193" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="14" fill="#192638" font-weight="normal" text-anchor="start">4,752</text>
+<text x="36" y="244" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="15" fill="#192638" font-weight="700" text-anchor="start">MATH-500 · 24</text>
+<text x="864" y="244" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="15" fill="#087466" font-weight="700" text-anchor="end">−4,599 tokens (20.38%)</text>
+<text x="178" y="271" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="14" fill="#536074" font-weight="normal" text-anchor="end">base</text>
+<rect x="190" y="256" width="355.0" height="20" fill="#3746a8"/>
+<rect x="545.0" y="256" width="225.0" height="20" fill="#afbcef"/>
+<text x="780" y="271" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="14" fill="#192638" font-weight="normal" text-anchor="start">22,564</text>
+<text x="178" y="297" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="14" fill="#536074" font-weight="normal" text-anchor="end">SwiftCut</text>
+<rect x="190" y="282" width="259.0" height="20" fill="#3746a8"/>
+<rect x="449.0" y="282" width="202.8" height="20" fill="#afbcef"/>
+<text x="661.784" y="297" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="14" fill="#192638" font-weight="normal" text-anchor="start">17,965</text>
+<text x="36" y="336" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="14" fill="#536074" font-weight="normal" text-anchor="start">Thinking accounted for 4,290 of the 5,167 tokens saved. Math only; no other tasks measured. E27</text>
+</svg>

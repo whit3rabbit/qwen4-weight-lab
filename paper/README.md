@@ -8,6 +8,8 @@ From the repository root run
 python tools/verify.py
 python tools/render_paper.py
 python tools/render_paper.py --check
+python tools/readme_figures.py
+python tools/readme_figures.py --check
 python -m http.server 8000 --directory docs --bind 127.0.0.1
 ```
 

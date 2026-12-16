@@ -4,6 +4,8 @@
 
 **[Read the research paper](https://whit3rabbit.github.io/qwen4-weight-lab/)** · [Holdout results](docs/04-holdout.md) · [Reproduce](REPRODUCE.md) · [Evidence index](evidence/README.md) · [Status](STATUS.md) · [Model on Hugging Face](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B)
 
+[![Holdout: SwiftCut generated 22,717 tokens versus 27,884 for base on 48 math problems, both 48/48 correct](docs/figures/holdout.svg)](https://whit3rabbit.github.io/qwen4-weight-lab/#holdout)
+
 GitHub Pages serves the paper from the `docs/` folder on `main`. The same page is in [docs/index.html](docs/index.html) and opens directly from disk.
 
 ## Models and LoRA adapters
@@ -43,6 +45,8 @@ The holdout measured the controlled Q3 experiment, not these exported files. Eac
 | MATH-500 (24 selected) | 22,564 → 17,965 | 20.38% | 27.04% |
 | Combined (48) | 27,884 → 22,717 | 18.53% | 26.07% |
 
+![Thinking and remainder tokens for base and SwiftCut on GSM8K and MATH-500](docs/figures/segments.svg)
+
 The thinking segment counts generated tokens before the closing `</think>` marker. It accounted for 4,290 of the 5,167 tokens saved. [Segment breakdown](docs/04-holdout.md#where-the-tokens-were-saved)
 
 SwiftCut's advantage over `adaptive1` came from one problem where `adaptive1` hit the cap. On the other 47 questions SwiftCut used 160 more tokens (−0.80%, 95% interval −3.94% to 1.47%). The evidence supports savings versus base but not a ranking between the two edits. [Why the direct comparison matters](docs/04-holdout.md#why-the-direct-comparison-matters)
@@ -64,6 +68,8 @@ All five rows scored 24/24. SwiftCut had the lowest token total of the 58 varian
 [Paired results](docs/04-discovery.md#direction-sweep) · [Rounding and strength](docs/04-discovery.md#strength-and-rounding-with-two-directions) · [E10 baseline](evidence/README.md#e10) · [E18 directions](evidence/README.md#e18) · [E21 follow-up](evidence/README.md#e21)
 
 ## Follow the experiment
+
+![Pipeline: compare 130 matrices, extract directions with SVD, control the backbone, discover among 58 variants, confirm on 48 holdout questions, build SwiftCut](docs/figures/pipeline.svg)
 
 | Stage | Question | Observation |
 |---|---|---|
@@ -100,7 +106,7 @@ SwiftCut shares the idea of changing behavior by editing weights. We didn’t us
 
 ## Publishing the site
 
-GitHub Pages deploys from the `main` branch, `/docs` folder, to <https://whit3rabbit.github.io/qwen4-weight-lab/>. `docs/index.html` is generated from [paper/article.html](paper/article.html) by `tools/render_paper.py` ([editing guide](paper/README.md)). Commit the template and the regenerated page together. Pages republishes after each push to `main`. The empty `docs/.nojekyll` turns off Jekyll, so the Markdown stage pages in `docs/` are read on GitHub rather than on the site.
+GitHub Pages deploys from the `main` branch, `/docs` folder, to <https://whit3rabbit.github.io/qwen4-weight-lab/>. `docs/index.html` is generated from [paper/article.html](paper/article.html) by `tools/render_paper.py` ([editing guide](paper/README.md)). Commit the template and the regenerated page together. The README figures in `docs/figures/` are drawn from the evidence by `python tools/readme_figures.py`; `--check` reports stale files. Pages republishes after each push to `main`. The empty `docs/.nojekyll` turns off Jekyll, so the Markdown stage pages in `docs/` are read on GitHub rather than on the site.
 
 ## Sources and reuse
 

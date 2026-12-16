@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 372" width="900" height="372" role="img">
+<title>Experiment pipeline from checkpoint comparison to the SwiftCut build</title>
+<rect width="900" height="372" rx="14" fill="#faf9f5" stroke="#d7d9dd"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#536074"/></marker></defs>
+<rect x="40" y="34" width="256" height="128" rx="10" fill="#ffffff" stroke="#d7d9dd"/>
+<rect x="40" y="34" width="6" height="128" rx="3" fill="#3746a8"/>
+<text x="62" y="66" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13" fill="#3746a8" font-weight="700" text-anchor="start" letter-spacing="1.2">01 · COMPARE</text>
+<text x="62" y="96" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="16" fill="#192638" font-weight="600" text-anchor="start">Diff Swift-Qwen4</text>
+<text x="62" y="120" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="15" fill="#536074" font-weight="normal" text-anchor="start">against Qwen4</text>
+<text x="62" y="144" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="15" fill="#536074" font-weight="normal" text-anchor="start">130 attention matrices</text>
+<rect x="322" y="34" width="256" height="128" rx="10" fill="#ffffff" stroke="#d7d9dd"/>
+<rect x="322" y="34" width="6" height="128" rx="3" fill="#3746a8"/>
+<text x="344" y="66" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13" fill="#3746a8" font-weight="700" text-anchor="start" letter-spacing="1.2">02 · EXTRACT</text>
+<text x="344" y="96" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="16" fill="#192638" font-weight="600" text-anchor="start">SVD of each difference</text>
+<text x="344" y="120" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="15" fill="#536074" font-weight="normal" text-anchor="start">adaptive1: 119 directions</text>
+<text x="344" y="144" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="15" fill="#536074" font-weight="normal" text-anchor="start">SwiftCut: 107 in 71 matrices</text>
+<rect x="604" y="34" width="256" height="128" rx="10" fill="#ffffff" stroke="#d7d9dd"/>
+<rect x="604" y="34" width="6" height="128" rx="3" fill="#3746a8"/>
+<text x="626" y="66" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13" fill="#3746a8" font-weight="700" text-anchor="start" letter-spacing="1.2">03 · CONTROL</text>
+<text x="626" y="96" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="16" fill="#192638" font-weight="600" text-anchor="start">Same quantized backbone</text>
+<text x="626" y="120" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="15" fill="#536074" font-weight="normal" text-anchor="start">for every variant</text>
+<text x="626" y="144" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="15" fill="#536074" font-weight="normal" text-anchor="start">greedy, 4,096-token cap</text>
+<rect x="40" y="216" width="256" height="128" rx="10" fill="#ffffff" stroke="#d7d9dd"/>
+<rect x="40" y="216" width="6" height="128" rx="3" fill="#b54720"/>
+<text x="62" y="248" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13" fill="#b54720" font-weight="700" text-anchor="start" letter-spacing="1.2">04 · DISCOVER</text>
+<text x="62" y="278" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="16" fill="#192638" font-weight="600" text-anchor="start">58 variants</text>
+<text x="62" y="302" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="15" fill="#536074" font-weight="normal" text-anchor="start">× 24 math questions</text>
+<text x="62" y="326" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="15" fill="#536074" font-weight="normal" text-anchor="start">SwiftCut selected</text>
+<rect x="322" y="216" width="256" height="128" rx="10" fill="#ffffff" stroke="#d7d9dd"/>
+<rect x="322" y="216" width="6" height="128" rx="3" fill="#087466"/>
+<text x="344" y="248" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13" fill="#087466" font-weight="700" text-anchor="start" letter-spacing="1.2">04 · HOLDOUT</text>
+<text x="344" y="278" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="16" fill="#192638" font-weight="600" text-anchor="start">48 fresh questions</text>
+<text x="344" y="302" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="15" fill="#536074" font-weight="normal" text-anchor="start">frozen plans</text>
+<text x="344" y="326" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="15" fill="#536074" font-weight="normal" text-anchor="start">SwiftCut −18.53%</text>
+<rect x="604" y="216" width="256" height="128" rx="10" fill="#ffffff" stroke="#d7d9dd"/>
+<rect x="604" y="216" width="6" height="128" rx="3" fill="#536074"/>
+<text x="626" y="248" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13" fill="#536074" font-weight="700" text-anchor="start" letter-spacing="1.2">05 · BUILD</text>
+<text x="626" y="278" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="16" fill="#192638" font-weight="600" text-anchor="start">BF16 checkpoint</text>
+<text x="626" y="302" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="15" fill="#536074" font-weight="normal" text-anchor="start">with FP16 edits</text>
+<text x="626" y="326" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="15" fill="#536074" font-weight="normal" text-anchor="start">exports evaluated separately</text>
+<path d="M299 98H318" stroke="#536074" stroke-width="2" marker-end="url(#a)"/>
+<path d="M581 98H600" stroke="#536074" stroke-width="2" marker-end="url(#a)"/>
+<path d="M299 280H318" stroke="#536074" stroke-width="2" marker-end="url(#a)"/>
+<path d="M581 280H600" stroke="#536074" stroke-width="2" marker-end="url(#a)"/>
+<path d="M732 165V189H168V212" fill="none" stroke="#536074" stroke-width="2" marker-end="url(#a)"/>
+</svg>
