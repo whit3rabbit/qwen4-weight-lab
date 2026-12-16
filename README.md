@@ -87,6 +87,31 @@ assert len(edited) == 71   # identical to the FP16 tensors in SwiftCut-Qwen4-35B
 
 Those are the same tensors the Safetensors release ships. Loading that repository gives you the merged model directly.
 
+### Use the LoRA with llama.cpp on a GGUF you already have
+
+llama.cpp can add a LoRA at load time with `--lora`, so you can keep a stock Qwen4-35B-A3B GGUF and apply the edit on top of it. The PEFT file needs converting first. llama.cpp's own `convert_lora_to_gguf.py` reorders rows the same way its base converter does. But Qwen4 GGUFs fuse `in_proj_qkv` and `in_proj_z` into one `attn_qkv_gate` tensor, and the LoRA converter leaves them separate, so llama.cpp refuses its output: `LoRA tensor 'blk.14.attn_qkv.weight' does not exist in base model`. [tools/lora_gguf.py](tools/lora_gguf.py) runs that converter, then joins each pair into one `attn_qkv_gate` adapter with the scale kept exact.
+
+```bash
+git clone https://github.com/ggml-org/llama.cpp && git -C llama.cpp checkout e73bdeb3436c60a96ed02f8649078298ee5deea1
+pip install torch numpy safetensors sentencepiece "transformers>=5.27.1"   # tested with 5.27.1
+hf download cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-LoRA --local-dir swiftcut-lora
+hf download Qwen/Qwen4-35B-A3B config.json --revision c93e56b88723044caa5fb44d752795e41f7a0cc8 --local-dir qwen4-config
+python tools/lora_gguf.py --llama-cpp llama.cpp --adapter swiftcut-lora --config qwen4-config \
+    --out swiftcut-v0.2.1-lora.gguf --base-gguf /path/to/Qwen4-35B-A3B-UD-Q3_K_XL-0000*.gguf
+llama-server -m /path/to/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf --lora swiftcut-v0.2.1-lora.gguf
+```
+
+These checks were run on the pinned llama.cpp commit and the Unsloth UD-Q3_K_XL base, on CPU with no GPU:
+
+- **Layout:** all 58 adapted weights (28 qkv and gate matrices fused into 15) exist in the base GGUF with matching shapes.
+- **Math:** every one of the 71 updates equals the PEFT update B·A, after the converter's reordering, with zero difference.
+- **Reordering:** the dequantized base matches the Hugging Face weights in that order (about 0.8% Q8_0 error), and not in the original order.
+- **Runtime:** llama-server loads the adapter. At scale 0 the log-probabilities match the base exactly, and at scale 1 they change.
+
+llama-server can also change the adapter scale per request (`"lora": [{"id": 0, "scale": 0}]`) or through `POST /lora-adapters`. That lets one loaded model serve both base and SwiftCut.
+
+Apply it only to a stock Qwen4 GGUF. The [SwiftCut GGUF](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-GGUF) already contains the edit, so adding the LoRA would apply it twice. This configuration has no measured results. Stock Q3_K_XL stores the targeted attention weights in Q8_0, while the holdout used FP16 attention. The adapter adds the update unrounded in FP32 on top of those Q8_0 weights. It also adds a small matrix multiply to every adapted layer.
+
 [Build the models in Colab](https://colab.research.google.com/github/whit3rabbit/qwen4-weight-lab/blob/main/notebooks/05_build_adaptive1.ipynb) · [Build instructions](REPRODUCE.md#build-swiftcut) · [Qwen4 base model](https://huggingface.co/Qwen/Qwen4-35B-A3B)
 
 ## What SwiftCut changes
