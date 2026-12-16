@@ -2,7 +2,7 @@
 
 **Can a small attention edit, copied out of Swift-Qwen4, make Qwen4-35B-A3B answer math problems in fewer tokens?** On 48 held-out math problems, yes: SwiftCut used **18.53% fewer generated tokens** than base and matched it at 48/48 (E27–E30).
 
-**[Read the research paper](https://whit3rabbit.github.io/qwen4-weight-lab/)** · [Holdout results](docs/04-holdout.md) · [Reproduce](REPRODUCE.md) · [Evidence index](evidence/README.md) · [Status](STATUS.md) · [Model](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1) · [GGUF](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-GGUF) · [MLX](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-MLX-4bit)
+**[Read the research paper](https://whit3rabbit.github.io/qwen4-weight-lab/)** · [Holdout results](docs/04-holdout.md) · [Reproduce](REPRODUCE.md) · [Evidence index](evidence/README.md) · [Status](STATUS.md) · [Model](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1) · [GGUF](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-GGUF) · [MLX](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-MLX-4bit) · [LoRA](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-LoRA)
 
 [![Holdout: SwiftCut generated 22,717 tokens versus 27,884 for base on 48 math problems, both 48/48 correct](docs/figures/holdout.svg)](https://whit3rabbit.github.io/qwen4-weight-lab/#holdout)
 
@@ -15,13 +15,27 @@ GitHub Pages serves the paper from the `docs/` folder on `main`. The same page i
 | Safetensors · BF16 with 71 FP16 edited projections | [SwiftCut-Qwen4-35B-A3B-v0.2.1](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1) | 113.6 GB · 33 shards | Published · not yet benchmarked |
 | GGUF · Q3_K_XL with 130 FP16 attention projections, text only | [SwiftCut-Qwen4-35B-A3B-v0.2.1-GGUF](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-GGUF) | 32.1 GB · 2 parts | Published · not yet benchmarked |
 | MLX · 4-bit affine, dense attention with 71 FP16 edits, text only | [SwiftCut-Qwen4-35B-A3B-v0.2.1-MLX-4bit](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-MLX-4bit) | 33.1 GB · 7 shards | Published · not yet run on Apple Silicon |
-| LoRA · PEFT, FP32 and FP16 factors | SwiftCut-Qwen4-35B-A3B-v0.2.1-LoRA · -LoRA-FP16 | about 3 MiB | Not published · [build in Colab](REPRODUCE.md#build-swiftcut) (section 6) |
+| LoRA · PEFT, FP32 factors, exact | [SwiftCut-Qwen4-35B-A3B-v0.2.1-LoRA](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-LoRA) | 4.2 MB | Published · runtime use not measured |
+| LoRA · PEFT, FP16 factors | [SwiftCut-Qwen4-35B-A3B-v0.2.1-LoRA-FP16](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-LoRA-FP16) | 2.1 MB | Published · runtime use not measured |
 
-All three releases apply the frozen `first_2` plan at α = 1 (E29 hash a71c0bb5238da1ba). The MLX build keeps attention unquantized and checks that all 71 edited tensors still match their FP16 hashes. It needs the MLX-LM commit recorded in its BUILD.json. The LoRA adapter stores the same factors unmerged. Merged in FP32 and cast to FP16 it reproduces the published tensors exactly. Used at runtime on the BF16 base, it is an unmeasured configuration. The holdout measured the controlled Q3 experiment, not these exported files. Each export needs its own evaluation before reporting its performance. Revisions, checksums and the changed tensors are in each repository's BUILD.json and SHA256SUMS.
+Every release applies the frozen `first_2` plan at α = 1 (E29 hash a71c0bb5238da1ba) and records its revisions, checksums and changed tensors in BUILD.json and SHA256SUMS. The holdout measured the controlled Q3 experiment, not these exported files, so each export needs its own evaluation before anyone reports its performance.
+
+- **Safetensors** is the full Qwen4 checkpoint with the 71 edited projections stored in FP16.
+- **GGUF** uses the same Q3_K_XL backbone as the experiment, with all 130 attention projections in FP16.
+- **MLX** quantizes everything except attention and the MoE routers. The build checked that all 71 edited tensors still match their FP16 hashes. It needs the MLX-LM commit recorded in its BUILD.json.
+- **LoRA** stores the same 71 factor pairs without merging them, at r = 2 and lora_alpha = 2, so the scale is exactly 1. The 35 rank-1 matrices carry a zero second direction, which is why the FP32 file is larger than the 3.03 MiB of factors. Merged in FP32 and cast to FP16, the FP32 adapter reproduces all 71 published tensors byte for byte. The FP16 adapter changes 470,658 of those merged values, by at most 0.000122.
+
+### Load the models
 
 ```bash
 # GGUF with llama.cpp: pass the repository; llama-server fetches both parts
 llama-server -hf cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-GGUF -c 6144 -ngl 30 -ot per_layer_token_embd=CPU
+```
+
+```bash
+# MLX on Apple Silicon: install the MLX-LM commit with Qwen4 support, then generate
+pip install "mlx-lm @ git+https://github.com/ml-explore/mlx-lm.git@7b35ab57159442082a64f0a8282ea61b4940cd17"
+mlx_lm.generate --model cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-MLX-4bit --prompt "What is 19 times 23?"
 ```
 
 ```python
@@ -31,6 +45,47 @@ repo = "cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1"
 tok = AutoTokenizer.from_pretrained(repo, subfolder="tokenizer-compat")
 model = AutoModelForMultimodalLM.from_pretrained(repo, dtype="auto", device_map="auto")
 ```
+
+### Load the LoRA adapter
+
+The adapter applies to the original Qwen4 weights at the pinned revision. The build verified it with Transformers 5.27.1 and PEFT 0.22.0. Older Transformers releases do not recognize `qwen4_moe`.
+
+```bash
+pip install "transformers>=5.27.1" "peft>=0.22.0"
+```
+
+```python
+from transformers import AutoTokenizer, AutoModelForMultimodalLM
+from peft import PeftModel
+
+base_id, revision = "Qwen/Qwen4-35B-A3B", "c93e56b88723044caa5fb44d752795e41f7a0cc8"
+lora_id = "cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-LoRA"
+tok = AutoTokenizer.from_pretrained(base_id, revision=revision, subfolder="tokenizer-compat")
+base = AutoModelForMultimodalLM.from_pretrained(base_id, revision=revision, dtype="auto", device_map="auto")
+model = PeftModel.from_pretrained(base, lora_id)   # runtime adapter on the BF16 base
+```
+
+This runtime configuration has no measured results. The holdout merged the edit into FP16 weights instead.
+
+**Do not call `merge_and_unload()` on the BF16 model.** It writes the merged weights back in BF16. In discovery, BF16 rounding of this edit cut the saving from 25.73% to 15.06% (E21). To reproduce the tested FP16 tensors exactly, merge in FP32 and cast once to FP16, as the build does:
+
+```python
+import torch
+from huggingface_hub import hf_hub_download
+from safetensors.torch import load_file
+
+lora = load_file(hf_hub_download(lora_id, "adapter_model.safetensors"))
+edited = {}
+with torch.no_grad():
+    for name, module in base.named_modules():   # the BF16 model, before PeftModel wraps it
+        key = f"base_model.model.{name}.lora_A.weight"
+        if key in lora:
+            A, B = lora[key], lora[key.replace("lora_A", "lora_B")]
+            edited[name + ".weight"] = (module.weight.float().cpu() + B @ A).half()
+assert len(edited) == 71   # identical to the FP16 tensors in SwiftCut-Qwen4-35B-A3B-v0.2.1
+```
+
+Those are the same tensors the Safetensors release ships. Loading that repository gives you the merged model directly.
 
 [Build the models in Colab](https://colab.research.google.com/github/whit3rabbit/qwen4-weight-lab/blob/main/notebooks/05_build_adaptive1.ipynb) · [Build instructions](REPRODUCE.md#build-swiftcut) · [Qwen4 base model](https://huggingface.co/Qwen/Qwen4-35B-A3B)
 
