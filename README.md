@@ -2,7 +2,7 @@
 
 **Can a small attention edit, copied out of Swift-Qwen4, make Qwen4-35B-A3B answer math problems in fewer tokens?** On 48 held-out math problems, yes: SwiftCut used **18.53% fewer generated tokens** than base and matched it at 48/48 (E27–E30).
 
-**[Read the research paper](https://whit3rabbit.github.io/qwen4-weight-lab/)** · [Holdout results](docs/04-holdout.md) · [Reproduce](REPRODUCE.md) · [Evidence index](evidence/README.md) · [Status](STATUS.md) · [Model](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1) · [GGUF](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-GGUF)
+**[Read the research paper](https://whit3rabbit.github.io/qwen4-weight-lab/)** · [Holdout results](docs/04-holdout.md) · [Reproduce](REPRODUCE.md) · [Evidence index](evidence/README.md) · [Status](STATUS.md) · [Model](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1) · [GGUF](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-GGUF) · [MLX](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-MLX-4bit)
 
 [![Holdout: SwiftCut generated 22,717 tokens versus 27,884 for base on 48 math problems, both 48/48 correct](docs/figures/holdout.svg)](https://whit3rabbit.github.io/qwen4-weight-lab/#holdout)
 
@@ -14,10 +14,10 @@ GitHub Pages serves the paper from the `docs/` folder on `main`. The same page i
 |---|---|---:|---|
 | Safetensors · BF16 with 71 FP16 edited projections | [SwiftCut-Qwen4-35B-A3B-v0.2.1](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1) | 113.6 GB · 33 shards | Published · not yet benchmarked |
 | GGUF · Q3_K_XL with 130 FP16 attention projections, text only | [SwiftCut-Qwen4-35B-A3B-v0.2.1-GGUF](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-GGUF) | 32.1 GB · 2 parts | Published · not yet benchmarked |
-| MLX · 4-bit | — | — | Not published · experimental build in Colab |
+| MLX · 4-bit affine, dense attention with 71 FP16 edits, text only | [SwiftCut-Qwen4-35B-A3B-v0.2.1-MLX-4bit](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-MLX-4bit) | 33.1 GB · 7 shards | Published · not yet run on Apple Silicon |
 | LoRA · PEFT, FP32 and FP16 factors | SwiftCut-Qwen4-35B-A3B-v0.2.1-LoRA · -LoRA-FP16 | about 3 MiB | Not published · [build in Colab](REPRODUCE.md#build-swiftcut) (section 6) |
 
-Both releases apply the frozen `first_2` plan at α = 1 (E29 hash a71c0bb5238da1ba). The LoRA adapter stores the same factors unmerged. Merged in FP32 and cast to FP16 it reproduces the published tensors exactly. Used at runtime on the BF16 base, it is an unmeasured configuration. The holdout measured the controlled Q3 experiment, not these exported files. Each export needs its own evaluation before reporting its performance. Revisions, checksums and the changed tensors are in each repository's BUILD.json and SHA256SUMS.
+All three releases apply the frozen `first_2` plan at α = 1 (E29 hash a71c0bb5238da1ba). The MLX build keeps attention unquantized and checks that all 71 edited tensors still match their FP16 hashes. It needs the MLX-LM commit recorded in its BUILD.json. The LoRA adapter stores the same factors unmerged. Merged in FP32 and cast to FP16 it reproduces the published tensors exactly. Used at runtime on the BF16 base, it is an unmeasured configuration. The holdout measured the controlled Q3 experiment, not these exported files. Each export needs its own evaluation before reporting its performance. Revisions, checksums and the changed tensors are in each repository's BUILD.json and SHA256SUMS.
 
 ```bash
 # GGUF with llama.cpp: pass the repository; llama-server fetches both parts

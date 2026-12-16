@@ -17,7 +17,7 @@ The primary edit adaptive1 saved 13.34% across all holdout attempts with one reg
 ## Next experiments
 
 1. Keep the completed holdout closed to tuning. Use fresh questions for any new selection.
-2. Test first_2 at α = 1 with FP16 attention on the target runtime. Benchmark actual mixed-precision, GGUF and MLX exports separately. Stage 05 builds SwiftCut (experiment `first_2`). Release v0.2.1 is published as Safetensors and GGUF; neither file set has been benchmarked. Only the controlled Q3 math experiment has holdout results. Test the released artifacts before reporting performance.
+2. Test first_2 at α = 1 with FP16 attention on the target runtime. Benchmark actual mixed-precision, GGUF and MLX exports separately. Stage 05 builds SwiftCut (experiment `first_2`). Release v0.2.1 is published as Safetensors, GGUF and MLX 4-bit. None of these files has been benchmarked, and the MLX build has not run on Apple Silicon. The LoRA adapter build is in the notebook but not yet published. Only the controlled Q3 math experiment has holdout results. Test the released artifacts before reporting performance.
 3. Check coding and instruction following before making broader capability claims.
 
 ## Unresolved
