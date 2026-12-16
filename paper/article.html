@@ -95,7 +95,7 @@ footer{border-top:1px solid var(--line);border-bottom:0;flex-wrap:wrap}
 <div class="wrapper">
 <header>
 <a class="brand" href="#top"><svg width="29" height="29" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="6" fill="#3746a8"/><path d="M6 21l6-13 6 13 6-13M7 15h16" fill="none" stroke="#fff" stroke-width="2"/></svg>Qwen4 Weight Lab</a>
-<div class="actions"><a href="#reproduce">Reproduce</a><a href="{{repo}}">GitHub ↗</a></div>
+<div class="actions"><a href="#models">Models</a><a href="#reproduce">Reproduce</a><a href="{{repo}}">GitHub ↗</a></div>
 </header>
 <main id="top">
 <div class="hero">
@@ -112,7 +112,7 @@ footer{border-top:1px solid var(--line);border-bottom:0;flex-wrap:wrap}
 </div>
 <div class="layout">
 <nav aria-label="Article sections"><strong>Contents</strong>
-<a href="#abstract">Abstract</a><a href="#location">01 &nbsp; The scan</a><a href="#edit">02 &nbsp; The edit</a><a href="#design">03 &nbsp; Experiment</a><a href="#results">04 &nbsp; Results</a><a href="#strength">05 &nbsp; Strength</a><a href="#holdout">Holdout</a><a href="#limits">06 &nbsp; Limits</a><a href="#summary">Summary</a><a href="#reproduce">Data &amp; code</a></nav>
+<a href="#abstract">Abstract</a><a href="#location">01 &nbsp; The scan</a><a href="#edit">02 &nbsp; The edit</a><a href="#design">03 &nbsp; Experiment</a><a href="#results">04 &nbsp; Results</a><a href="#strength">05 &nbsp; Strength</a><a href="#holdout">Holdout</a><a href="#limits">06 &nbsp; Limits</a><a href="#summary">Summary</a><a href="#models">Models</a><a href="#reproduce">Data &amp; code</a></nav>
 <article>
 <section id="abstract">
 <h2>Abstract</h2>
@@ -260,6 +260,13 @@ footer{border-top:1px solid var(--line);border-bottom:0;flex-wrap:wrap}
 <div class="kicker">Summary</div>
 <h2>A smaller update, a narrower claim</h2>
 <p>On the 24 discovery questions, a 119-component attention edit reduced total generated tokens by 14.53% and thinking-segment tokens by 18.78%. Both models solved the same 24 questions. An exploratory 107-component edit saved 25.73% versus base. Its advantage over adaptive1 came from the MATH-500 subset. [E18] [E19] On the 48-question math holdout, first_2 saved 18.53% versus base, with both solving 48/48. Its advantage over adaptive1 depended on a single capped answer. [E27] [E29]</p>
+</section>
+<section id="models">
+<div class="kicker">Release v0.2.1</div>
+<h2>Download SwiftCut</h2>
+<p>Each release applies the frozen first_2 edit at α = 1 (plan hash a71c0bb5238da1ba) to Qwen4-35B-A3B. BUILD.json and SHA256SUMS in every repository record the source revisions, the changed tensors and their checksums. [E29]</p>
+<div class="scroll" tabindex="0"><table><caption>Published files on Hugging Face</caption><thead><tr><th scope="col">Format</th><th scope="col" style="text-align:left">Repository</th><th scope="col" style="text-align:left">Contents</th><th scope="col">Size</th></tr></thead><tbody><tr><th scope="row">Safetensors</th><td style="text-align:left"><a href="https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1">…-v0.2.1</a></td><td style="text-align:left">BF16 · 71 edits in FP16</td><td>113.6 GB</td></tr><tr><th scope="row">GGUF</th><td style="text-align:left"><a href="https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-GGUF">…-v0.2.1-GGUF</a></td><td style="text-align:left">Q3_K_XL · FP16 attention</td><td>32.1 GB</td></tr><tr><th scope="row">MLX</th><td style="text-align:left"><a href="https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-MLX-4bit">…-v0.2.1-MLX-4bit</a></td><td style="text-align:left">4-bit · dense attention</td><td>33.1 GB</td></tr><tr><th scope="row">LoRA</th><td style="text-align:left"><a href="https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-LoRA">…-v0.2.1-LoRA</a></td><td style="text-align:left">PEFT · FP32, exact merge</td><td>4.2 MB</td></tr><tr><th scope="row">LoRA FP16</th><td style="text-align:left"><a href="https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-LoRA-FP16">…-v0.2.1-LoRA-FP16</a></td><td style="text-align:left">PEFT · FP16</td><td>2.1 MB</td></tr></tbody></table></div>
+<p>The GGUF and MLX builds are text only. None of these files has been benchmarked. The holdout measured the controlled Q3 experiment with edits merged into FP16 attention, and each export needs its own evaluation. The MLX build has not run on Apple Silicon. Loading a LoRA adapter at runtime on the BF16 base is an unmeasured configuration, and merging it in BF16 repeats the rounding that cut discovery savings from 25.73% to 15.06%. [E21] <a href="{{repo}}/blob/main/README.md#load-the-lora-adapter">Loading instructions</a> · <a href="{{repo}}/blob/main/notebooks/05_build_adaptive1.ipynb">Build notebook</a></p>
 </section>
 <section id="reproduce">
 <div class="kicker">Data and code</div>
