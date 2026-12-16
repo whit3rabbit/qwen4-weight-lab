@@ -4,7 +4,7 @@
 
 **[Read the research paper](https://whit3rabbit.github.io/qwen4-weight-lab/)** · [Holdout results](docs/04-holdout.md) · [Reproduce](REPRODUCE.md) · [Evidence index](evidence/README.md) · [Status](STATUS.md) · [Model on Hugging Face](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B)
 
-The paper is served by GitHub Pages from the [`docs` branch](https://github.com/whit3rabbit/qwen4-weight-lab/tree/docs). If the link does not load yet, Pages has not been enabled. See [Publishing the site](#publishing-the-site). The same page is in [docs/index.html](docs/index.html) and opens directly from disk.
+GitHub Pages serves the paper from the `docs/` folder on `main`. The same page is in [docs/index.html](docs/index.html) and opens directly from disk.
 
 ## Models and LoRA adapters
 
@@ -100,9 +100,7 @@ SwiftCut shares the idea of changing behavior by editing weights. We didn’t us
 
 ## Publishing the site
 
-`docs/index.html` is generated from [paper/article.html](paper/article.html) by `tools/render_paper.py` ([editing guide](paper/README.md)). The [`docs` branch](https://github.com/whit3rabbit/qwen4-weight-lab/tree/docs) holds only the files Pages serves. The [Pages workflow](.github/workflows/pages.yml) runs the verifier and the render check on each push to `main` that changes the site, then refreshes that branch. To refresh it by hand, run `tools/publish_docs_branch.sh --push`.
-
-To turn the site on, a repository admin opens **Settings → Pages**, chooses **Deploy from a branch**, and selects `docs` and `/ (root)`. The site then appears at <https://whit3rabbit.github.io/qwen4-weight-lab/>.
+GitHub Pages deploys from the `main` branch, `/docs` folder, to <https://whit3rabbit.github.io/qwen4-weight-lab/>. `docs/index.html` is generated from [paper/article.html](paper/article.html) by `tools/render_paper.py` ([editing guide](paper/README.md)). Commit the template and the regenerated page together. Pages republishes after each push to `main`. The empty `docs/.nojekyll` turns off Jekyll, so the Markdown stage pages in `docs/` are read on GitHub rather than on the site.
 
 ## Sources and reuse
 

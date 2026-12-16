@@ -17,6 +17,4 @@ When adding results, preserve existing evidence IDs. Record a new evidence snaps
 
 ## Deployment
 
-GitHub Pages serves the `docs` branch, which holds only `index.html`, `strength.svg`, `.nojekyll` and a short README. Do not edit that branch by hand. Commit the template and the regenerated `docs/index.html` to main. The [Pages workflow](../.github/workflows/pages.yml) runs the verifier and `render_paper.py --check`, then copies those files to the branch. To publish by hand, run `tools/publish_docs_branch.sh --push` from the repository root.
-
-To enable the site, open Settings → Pages, choose Deploy from a branch, and select `docs` with `/ (root)`. It appears at https://whit3rabbit.github.io/qwen4-weight-lab/. The repository and site are public. Review every file in docs before publishing. See GitHub's [publishing source guidance](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+GitHub Pages deploys from the `main` branch, `/docs` folder, to https://whit3rabbit.github.io/qwen4-weight-lab/. There is no separate publishing step: after the template and the regenerated `docs/index.html` reach main, Pages republishes. The empty `.nojekyll` file allows direct static serving. The repository and site are public, so review every file in docs before pushing. See GitHub's [publishing source guidance](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
