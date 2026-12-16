@@ -17,4 +17,6 @@ When adding results, preserve existing evidence IDs. Record a new evidence snaps
 
 ## Deployment
 
-The site is prepared for GitHub Pages from the main branch's /docs folder. There is no automated publishing workflow. The empty .nojekyll file allows direct static serving. Do not assume a private repository means a private site. Review the [Pages visibility guidance](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) and every file in docs before enabling it. Absolute evidence links require repository access while the project is private.
+GitHub Pages serves the `docs` branch, which holds only `index.html`, `strength.svg`, `.nojekyll` and a short README. Do not edit that branch by hand. Commit the template and the regenerated `docs/index.html` to main. The [Pages workflow](../.github/workflows/pages.yml) runs the verifier and `render_paper.py --check`, then copies those files to the branch. To publish by hand, run `tools/publish_docs_branch.sh --push` from the repository root.
+
+To enable the site, open Settings → Pages, choose Deploy from a branch, and select `docs` with `/ (root)`. It appears at https://whit3rabbit.github.io/qwen4-weight-lab/. The repository and site are public. Review every file in docs before publishing. See GitHub's [publishing source guidance](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
