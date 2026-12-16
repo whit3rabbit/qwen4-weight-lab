@@ -15,9 +15,9 @@ GitHub Pages serves the paper from the `docs/` folder on `main`. The same page i
 | Safetensors · BF16 with 71 FP16 edited projections | [SwiftCut-Qwen4-35B-A3B-v0.2.1](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1) | 113.6 GB · 33 shards | Published · not yet benchmarked |
 | GGUF · Q3_K_XL with 130 FP16 attention projections, text only | [SwiftCut-Qwen4-35B-A3B-v0.2.1-GGUF](https://huggingface.co/cowWhySo/SwiftCut-Qwen4-35B-A3B-v0.2.1-GGUF) | 32.1 GB · 2 parts | Published · not yet benchmarked |
 | MLX · 4-bit | — | — | Not published · experimental build in Colab |
-| LoRA · FP32 and FP16 | — | — | Planned |
+| LoRA · PEFT, FP32 and FP16 factors | SwiftCut-Qwen4-35B-A3B-v0.2.1-LoRA · -LoRA-FP16 | about 3 MiB | Not published · [build in Colab](REPRODUCE.md#build-swiftcut) (section 6) |
 
-Both releases apply the frozen `first_2` plan at α = 1 (E29 hash a71c0bb5238da1ba). The holdout measured the controlled Q3 experiment, not these exported files. Each export needs its own evaluation before reporting its performance. Revisions, checksums and the changed tensors are in each repository's BUILD.json and SHA256SUMS.
+Both releases apply the frozen `first_2` plan at α = 1 (E29 hash a71c0bb5238da1ba). The LoRA adapter stores the same factors unmerged. Merged in FP32 and cast to FP16 it reproduces the published tensors exactly. Used at runtime on the BF16 base, it is an unmeasured configuration. The holdout measured the controlled Q3 experiment, not these exported files. Each export needs its own evaluation before reporting its performance. Revisions, checksums and the changed tensors are in each repository's BUILD.json and SHA256SUMS.
 
 ```bash
 # GGUF with llama.cpp: pass the repository; llama-server fetches both parts
